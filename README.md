@@ -153,13 +153,30 @@ node scripts/secure-backup.js restore
 
 ## 📖 Documentation
 
-| Document                                                         | Description              |
-| ---------------------------------------------------------------- | ------------------------ |
-| [START_HERE.md](START_HERE.md)                                   | Quick start guide        |
-| [BACKUP_GUIDE.md](BACKUP_GUIDE.md)                               | Encrypted backup system  |
-| [SECURITY_GUIDE.md](SECURITY_GUIDE.md)                           | Security best practices  |
-| [TESTING_E2E_WEBRTC.md](TESTING_E2E_WEBRTC.md)                   | End-to-end testing guide |
-| [SUPABASE_REALTIME_MIGRATION.md](SUPABASE_REALTIME_MIGRATION.md) | Technical architecture   |
+| Document                                                                                             | Description                                                                        |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [START_HERE.md](START_HERE.md)                                                                       | Quick start guide                                                                  |
+| [BACKUP_GUIDE.md](BACKUP_GUIDE.md)                                                                   | Encrypted backup system                                                            |
+| [SECURITY_GUIDE.md](SECURITY_GUIDE.md)                                                               | Security best practices                                                            |
+| [TESTING_E2E_WEBRTC.md](TESTING_E2E_WEBRTC.md)                                                       | End-to-end testing guide                                                           |
+| [SUPABASE_REALTIME_MIGRATION.md](SUPABASE_REALTIME_MIGRATION.md)                                     | Technical architecture                                                             |
+| [docs/conformite-w3c-compatibilite-navigateurs.md](docs/conformite-w3c-compatibilite-navigateurs.md) | Note client — conformité W3C, accessibilité WCAG 2.1 AA, compatibilité navigateurs |
+| [docs/plan-maintenance.md](docs/plan-maintenance.md)                                                 | Proposition de maintenance chiffrée (SLA, TJM, forfait annuel)                     |
+| [docs/uml/README.md](docs/uml/README.md)                                                             | Modélisation UML (cas d'utilisation, activité, séquence, classes) et MLD           |
+| [infra/deploy/runbook.md](infra/deploy/runbook.md)                                                   | Hébergement et procédures d'exploitation                                           |
+
+### Export PDF du dossier de projet
+
+```bash
+npm run docs     # régénère les diagrammes UML puis le dossier PDF
+npm run uml      # diagrammes seuls (docs/uml/images/)
+npm run pdf      # PDF seuls (docs/pdf/)
+```
+
+Le dossier complet est assemblé dans `docs/pdf/Dossier-VisioConnect-Theo-GARCES.pdf`
+(couverture, sommaire, intercalaires, pagination), accompagné d'un fascicule PDF par
+document. Options : `--split` pour les fascicules seuls, `--only=<id>` pour un seul
+document, `--html` pour conserver le HTML intermédiaire.
 
 ---
 

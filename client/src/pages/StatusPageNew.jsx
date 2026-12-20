@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import { Link } from 'react-router-dom';
 import HeaderClean from '../components/HeaderClean';
 import FooterClean from '../components/FooterClean';
 import { useTranslation } from '../hooks/useTranslation';
@@ -57,8 +58,8 @@ const StatusBadge = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: #dcfce7;
-  color: ${COLORS.success};
+  background-color: #eff6ff;
+  color: #1d4ed8;
   padding: 8px 24px;
   border-radius: 9999px;
   font-weight: 600;
@@ -193,6 +194,13 @@ const IncidentDesc = styled.p`
   line-height: 1.5;
 `;
 
+const StatusLink = styled(Link)`
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+`;
+
 const StatusPageNew = () => {
   const { t } = useTranslation();
 
@@ -200,58 +208,36 @@ const StatusPageNew = () => {
     <>
       <SEO
         title="Statut"
-        description="État en temps réel des services VisioConnect."
+        description="Informations sur le suivi du service et les moyens de signaler un incident VisioConnect."
         path="/status"
       />
       <PageContainer>
         <HeaderClean />
         <MainContent>
           <Hero>
-            <StatusBadge>{t('status.allOperational')}</StatusBadge>
+            <StatusBadge>{t('status.monitoringLabel')}</StatusBadge>
             <Title>{t('status.title')}</Title>
             <LastUpdated>{t('status.lastUpdate')}</LastUpdated>
           </Hero>
 
           <Container>
-            <SystemGrid>
-              <SystemCard>
-                <SystemName>{t('status.services.api')}</SystemName>
-                <StatusIndicator status="operational">{t('status.operational')}</StatusIndicator>
-              </SystemCard>
-              <SystemCard>
-                <SystemName>{t('status.services.video')}</SystemName>
-                <StatusIndicator status="operational">{t('status.operational')}</StatusIndicator>
-              </SystemCard>
-              <SystemCard>
-                <SystemName>{t('status.services.web')}</SystemName>
-                <StatusIndicator status="operational">{t('status.operational')}</StatusIndicator>
-              </SystemCard>
-              <SystemCard>
-                <SystemName>{t('status.services.db')}</SystemName>
-                <StatusIndicator status="operational">{t('status.operational')}</StatusIndicator>
-              </SystemCard>
-              <SystemCard>
-                <SystemName>{t('status.services.ai')}</SystemName>
-                <StatusIndicator status="operational">{t('status.operational')}</StatusIndicator>
-              </SystemCard>
-            </SystemGrid>
-
             <UptimeSection>
-              <SectionTitle>{t('status.uptimeTitle')}</SectionTitle>
-              <UptimeGraph>{t('status.uptimeChart')}</UptimeGraph>
+              <SectionTitle>{t('status.monitoringTitle')}</SectionTitle>
+              <IncidentDesc>{t('status.monitoringDescription')}</IncidentDesc>
             </UptimeSection>
 
             <IncidentHistory>
-              <SectionTitle>{t('status.incidents.title')}</SectionTitle>
+              <SectionTitle>{t('status.reportTitle')}</SectionTitle>
               <IncidentCard>
-                <IncidentDate>{t('status.incidents.0.date')}</IncidentDate>
-                <IncidentTitle>{t('status.incidents.0.title')}</IncidentTitle>
-                <IncidentDesc>{t('status.incidents.0.desc')}</IncidentDesc>
+                <IncidentTitle>{t('status.reportSteps.0.title')}</IncidentTitle>
+                <IncidentDesc>{t('status.reportSteps.0.description')}</IncidentDesc>
               </IncidentCard>
               <IncidentCard>
-                <IncidentDate>{t('status.incidents.1.date')}</IncidentDate>
-                <IncidentTitle>{t('status.incidents.1.title')}</IncidentTitle>
-                <IncidentDesc>{t('status.incidents.1.desc')}</IncidentDesc>
+                <IncidentTitle>{t('status.reportSteps.1.title')}</IncidentTitle>
+                <IncidentDesc>
+                  {t('status.reportSteps.1.description')}{' '}
+                  <StatusLink to="/support">{t('status.supportLink')}</StatusLink>
+                </IncidentDesc>
               </IncidentCard>
             </IncidentHistory>
           </Container>

@@ -99,7 +99,7 @@ const FeaturesPage = () => {
     <>
       <SEO
         title="Fonctionnalités"
-        description="Toutes les fonctionnalités VisioConnect : chiffrement E2E, tableau blanc, sous-titres, enregistrements, salles de sous-commission."
+        description="Découvrez les fonctions actuellement disponibles dans les réunions VisioConnect : audio, vidéo, partage d’écran, chat et tableau blanc."
         path="/features"
       />
       <PageContainer>

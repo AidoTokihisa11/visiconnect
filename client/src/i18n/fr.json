@@ -58,10 +58,15 @@
     "integrations": "Intégrations"
   },
   "hero": {
-    "title": "La visioconférence en ligne, simple et sécurisée.",
-    "titleLine1": "La visioconférence en ligne,",
-    "titleLine2": "simple et sécurisée.",
-    "subtitle": "Créez une réunion de visioconférence en quelques secondes et partagez le lien. Vos participants rejoignent depuis leur navigateur, sans compte ni installation.",
+    "projectEyebrow": "Projet indépendant développé par Théo Garces",
+    "title": "VisioConnect, mon projet de visioconférence.",
+    "titleLine1": "VisioConnect, mon projet",
+    "titleLine2": "de visioconférence.",
+    "subtitle": "Je le développe seul avec React, LiveKit et Convex. Vous pouvez ouvrir une salle de test dans votre navigateur, sans créer de compte.",
+    "factSolo": "Développé en solo",
+    "factStack": "React · LiveKit · Convex",
+    "factGuest": "Démo sans compte",
+    "exploreFeatures": "Voir les fonctions disponibles",
     "startFree": "Créer mon compte gratuit",
     "startFreeSub": "Gratuit • Aucune carte bancaire • 30 s",
     "testRoom": "Tester une réunion",
@@ -73,8 +78,8 @@
     "title2": "en ligne, simplement."
   },
   "homeFeatures": {
-    "title": "Ce que vous pouvez faire avec VisioConnect",
-    "subtitle": "Des outils accessibles depuis le navigateur pour collaborer avec votre équipe en temps réel.",
+    "title": "Dans la salle",
+    "subtitle": "Les fonctions déjà intégrées à une réunion VisioConnect.",
     "video": {
       "title": "Vidéo HD adaptative",
       "text": "La résolution s'adapte automatiquement à votre connexion, jusqu'à 1080p. La suppression du bruit par IA est activée par défaut.",
@@ -82,8 +87,8 @@
     },
     "security": {
       "title": "Communications chiffrées",
-      "text": "Vos échanges sont protégés par un chiffrement DTLS-SRTP de bout en bout. La plateforme est conforme RGPD et ne conserve pas vos données de réunion.",
-      "items": ["Chiffrement DTLS-SRTP", "Conforme RGPD", "Aucun stockage des données"]
+      "text": "Les flux audio et vidéo sont chiffrés pendant leur transport. L'accès aux salles s'appuie sur des jetons LiveKit.",
+      "items": ["Chiffrement du transport", "Jetons d'accès de salle", "Contrôles d'accès"]
     },
     "instant": {
       "title": "Prêt en quelques secondes",
@@ -101,12 +106,25 @@
       "items": ["Liens en 1 clic", "Aucun compte requis", "Compatible mobile"]
     }
   },
+  "homeQuickStart": {
+    "access": "ACCÈS INVITÉ",
+    "eyebrow": "Essayer le produit",
+    "title": "Ouvrir une salle de test",
+    "description": "Une salle dédiée est créée au démarrage. Aucun compte n’est nécessaire.",
+    "action": "Démarrer la démo",
+    "note": "Vous choisirez un pseudo avant d’entrer dans la salle.",
+    "capabilities": "Fonctions disponibles",
+    "audio": "Audio et vidéo",
+    "screen": "Partage d’écran",
+    "chat": "Chat intégré",
+    "whiteboard": "Tableau blanc"
+  },
   "features": {
     "title": "Les outils disponibles",
     "subtitle": "Un ensemble d'outils conçus pour rendre vos réunions efficaces.",
     "videoCall": {
       "title": "Appels vidéo HD",
-      "description": "Qualité vidéo cristalline jusqu'à 4K avec audio de qualité studio"
+      "description": "Qualité vidéo adaptative jusqu'à 1080p HD, avec 4K selon le matériel compatible."
     },
     "screenShare": {
       "title": "Partage d'écran",
@@ -157,7 +175,7 @@
         "Jusqu'à 50 participants",
         "Durée illimitée",
         "5 Go de stockage Cloud",
-        "Support Prioritaire",
+        "Support par e-mail sous 24 h",
         "Transcriptions IA (10h/mois)"
       ]
     },
@@ -189,8 +207,10 @@
       "if_available": "si disponible",
       "support": "Support",
       "support_community": "Communauté",
-      "support_phone": "Téléphone prioritaire",
-      "recording": "Enregistrement cloud",
+      "support_phone": "Téléphone et accompagnement dédié",
+      "recording": "Enregistrement",
+      "storage": "Stockage cloud",
+      "adaptive": "Adaptative selon l’appareil et la connexion",
       "transcription": "Transcription IA",
       "hours": "heures",
       "included": "Inclus"
@@ -207,7 +227,7 @@
       },
       "q4": {
         "question": "Comment fonctionne l'essai gratuit ?",
-        "answer": "L'offre Starter est gratuite et illimitée dans le temps. Vous pouvez tester toutes les fonctionnalités Pro pendant 14 jours sans carte bancaire requise."
+        "answer": "L’offre Starter est gratuite sans période d’essai limitée. Elle comprend jusqu’à 3 participants et 45 minutes par réunion; les options payantes sont détaillées dans les offres Pro et Business."
       }
     },
     "cta": {
@@ -240,7 +260,9 @@
       "unlimitedDuration": "Durée illimitée",
       "unlimitedStorage": "Stockage illimité",
       "cloud5gb": "5 Go de stockage Cloud",
-      "prioritySupport": "Support Prioritaire",
+      "prioritySupport": "Support par e-mail sous 24 h",
+      "supportEmail24h": "E-mail sous 24 h",
+      "dedicatedSupport": "Support téléphonique dédié",
       "aiTranscription10h": "Transcriptions IA (10h/mois)",
       "ssoAdmin": "SSO & Admin Avancé",
       "unlimitedTranscriptions": "Transcriptions Illimitées"
@@ -252,28 +274,31 @@
   "contact": {
     "header": {
       "title_part1": "Contactez",
-      "title_part2": "-nous",
-      "subtitle": "Une question, une demande de démo ou besoin d'assistance ? Notre équipe est à votre écoute."
+      "title_part2": "le développeur",
+      "subtitle": "Une question, un retour sur le produit ou un problème à signaler ? Décrivez votre demande dans le formulaire ci-dessous."
     },
     "info": {
-      "title": "Informations de contact",
-      "desc": "N'hésitez pas à nous contacter par email ou via le formulaire ci-dessous.",
+      "title": "Contact direct",
+      "desc": "VisioConnect est développé par une personne indépendante. Vous pouvez écrire directement ou utiliser le formulaire.",
       "email_title": "Email",
-      "enterprise_title": "Entreprises",
-      "enterprise_desc": "Pour les demandes entreprises, contactez notre équipe commerciale.",
-      "hours_title": "Horaires"
+      "enterprise_title": "Organisation (facultatif)",
+      "enterprise_desc": "Indiquez le nom de votre organisation seulement s’il aide à comprendre votre demande.",
+      "hours_title": "Pour un signalement",
+      "report_text": "Précisez la page, les étapes pour reproduire le problème, l’heure et le navigateur utilisé. N’incluez pas de mot de passe ni de clé secrète."
     },
     "form": {
       "success_title": "Message envoyé avec succès !",
       "error_title": "Erreur lors de l'envoi du message.",
+      "success_description": "Merci, votre message a été transmis.",
+      "error_description": "Veuillez réessayer ou écrire directement par e-mail.",
       "first_name": "Prénom",
       "first_name_placeholder": "Votre prénom",
       "last_name": "Nom",
       "last_name_placeholder": "Votre nom",
       "email": "Email",
       "email_placeholder": "votre@email.com",
-      "company": "Entreprise",
-      "company_placeholder": "Votre entreprise (optionnel)",
+      "company": "Organisation (facultatif)",
+      "company_placeholder": "Nom de votre organisation",
       "category": "Catégorie",
       "category_options": {
         "demo": "Demande de démo",
@@ -508,8 +533,11 @@
   "sending": "Envoi en cours...",
   "messageSent": "Message envoyé !",
   "integrations": {
-    "title": "Intégrations",
-    "subtitle": "Connectez VisioConnect à vos outils préférés pour une expérience unifiée et productive.",
+    "title": "Services utilisés par VisioConnect",
+    "subtitle": "Cette page décrit les services actuellement intégrés au projet; ce n’est pas un catalogue de connecteurs à installer dans un espace de travail.",
+    "eyebrow": "Pile technique",
+    "stackTitle": "Rôle de chaque couche",
+    "currentlyUsed": "Utilisé dans le projet",
     "connect": "Se connecter",
     "google": {
       "description": "Intégrez Gmail, Google Calendar, Drive et toute la suite Google pour une productivité maximale."
@@ -536,8 +564,8 @@
       "description": "Intégration complète avec GitHub pour la revue de code et la gestion de projet en équipe."
     },
     "hero": {
-      "title": "Connectez vos outils préférés",
-      "subtitle": "VisioConnect s'intègre parfaitement à votre flux de travail existant."
+      "title": "Les services derrière le produit",
+      "subtitle": "Voici les briques actuellement reliées dans le code de VisioConnect."
     },
     "filters": {
       "all": "Tous",
@@ -547,6 +575,21 @@
       "development": "Développement"
     },
     "items": {
+      "livekit": {
+        "desc": "Gère les salles temps réel et le transport des pistes audio et vidéo."
+      },
+      "clerk": {
+        "desc": "Fournit l’authentification des comptes et la vérification des sessions côté serveur."
+      },
+      "convex": {
+        "desc": "Stocke et synchronise les données applicatives utilisées par le client."
+      },
+      "stripe": {
+        "desc": "Traite les abonnements et les paiements des formules payantes."
+      },
+      "resend": {
+        "desc": "Envoie les e-mails applicatifs, notamment les invitations aux réunions."
+      },
       "slack": {
         "desc": "Lancez des réunions directement depuis vos canaux Slack avec la commande /visi."
       },
@@ -574,9 +617,9 @@
     },
     "install": "Installer",
     "cta": {
-      "title": "Vous ne trouvez pas votre outil ?",
-      "description": "Nous ajoutons régulièrement de nouvelles intégrations. Une suggestion ?",
-      "button": "Contactez l'équipe"
+      "title": "Besoin d’un connecteur particulier ?",
+      "description": "Décrivez le service concerné et le scénario à couvrir. Les connecteurs tiers ne sont pas présentés comme disponibles tant qu’ils ne sont pas implémentés.",
+      "button": "Décrire le besoin"
     }
   },
   "product": "Produit",
@@ -657,45 +700,45 @@
   "enterprise": "Entreprise",
   "community": {
     "hero": {
-      "title": "Communauté VisioConnect",
-      "subtitle": "Un espace pour partager vos retours et suivre l'avancement du projet."
+      "title": "Contribuer à VisioConnect",
+      "subtitle": "Le projet est développé par Théo Garces. Signalez un problème, partagez un cas d’usage ou proposez une amélioration via les canaux ci-dessous."
     },
     "social": {
       "discord": {
-        "title": "Discord",
-        "desc": "Rejoignez notre serveur pour discuter en direct avec l'équipe.",
-        "button": "Rejoindre le serveur"
+        "title": "Code et suivi",
+        "desc": "Consultez les dépôts publics de Théo Garces et leur activité.",
+        "button": "Voir GitHub"
       },
       "twitter": {
-        "title": "X / Twitter",
-        "desc": "Suivez-nous pour les dernières nouvelles et mises à jour.",
-        "button": "Suivre @visiconnect"
+        "title": "Profil professionnel",
+        "desc": "Retrouvez le parcours du développeur et son activité professionnelle.",
+        "button": "Ouvrir LinkedIn"
       },
       "linkedin": {
-        "title": "LinkedIn",
-        "desc": "Restez connecté avec notre actualité professionnelle.",
-        "button": "Nous suivre"
+        "title": "Contact direct",
+        "desc": "Pour une question générale, écrivez directement à contact@visioconnect.pro.",
+        "button": "Envoyer un e-mail"
       }
     },
     "forum": {
-      "title": "Dernières discussions du Forum",
-      "viewAll": "Voir tout",
+      "title": "Comment aider le projet ?",
+      "viewAll": "Consulter GitHub",
       "posts": {
         "0": {
-          "title": "Comment intégrer VisioConnect dans une app React ?",
-          "meta": "32 rép • il y a 2h"
+          "title": "Signaler un problème",
+          "meta": "Indiquer l’URL, les étapes et le navigateur utilisé."
         },
         "1": {
-          "title": "Meilleures pratiques pour les webinaires de +500 personnes",
-          "meta": "15 rép • il y a 4h"
+          "title": "Proposer une amélioration",
+          "meta": "Décrire le besoin et les personnes concernées."
         },
         "2": {
-          "title": "Idée de fonctionnalité : Tableau blanc infini",
-          "meta": "89 rép • il y a 1j"
+          "title": "Contribuer au code",
+          "meta": "Consulter le dépôt et ses instructions de contribution."
         },
         "3": {
-          "title": "Partagez vos configurations de télétravail !",
-          "meta": "124 rép • il y a 2j"
+          "title": "Partager un retour d’usage",
+          "meta": "Expliquer ce qui a fonctionné et ce qui a bloqué."
         }
       }
     }
@@ -990,40 +1033,40 @@
   },
   "about": {
     "hero": {
-      "title1": "Connecter le monde avec ",
-      "title2": "Simplicité et Sécurité",
-      "title_part1": "Connecter le monde avec ",
-      "title_part2": "Simplicité et Sécurité",
-      "subtitle": "Notre mission est de rendre la communication vidéo accessible, fluide et sécurisée pour tous, partout dans le monde."
+      "title1": "Un projet personnel de ",
+      "title2": "visioconférence web",
+      "title_part1": "Un projet personnel de ",
+      "title_part2": "visioconférence web",
+      "subtitle": "VisioConnect est développé par Théo Garces avec React, LiveKit et Convex. L’objectif: lancer et rejoindre une réunion depuis le navigateur, sans installation."
     },
     "story": {
       "title": "Notre Histoire",
-      "p1": "VisioConnect est né d'un constat simple : la communication vidéo est devenue essentielle, mais les outils existants étaient soit trop complexes, soit peu sécurisés, soit trop coûteux.",
-      "p2": "J'ai développé seul cette plateforme, en apprenant au fil du projet. L'objectif était simple : créer quelque chose d'utilisable et de fiable sans sacrifier la qualité technique.",
-      "p3": "Aujourd'hui, VisioConnect est disponible dans 6 pays et accueille ses premiers utilisateurs passionnés. Nous construisons l'outil de communication de demain, ensemble, pas à pas.",
-      "paragraph1": "VisioConnect est né d'un constat simple : la communication vidéo est devenue essentielle, mais les outils existants étaient soit trop complexes, soit peu sécurisés, soit trop coûteux.",
-      "paragraph2": "J'ai développé seul cette plateforme, en apprenant au fil du projet. L'objectif était simple : créer quelque chose d'utilisable et de fiable sans sacrifier la qualité technique.",
-      "paragraph3": "Aujourd'hui, VisioConnect est disponible dans 6 pays et accueille ses premiers utilisateurs passionnés. Nous construisons l'outil de communication de demain, ensemble, pas à pas."
+      "p1": "VisioConnect est un projet personnel de visioconférence dans le navigateur. Il rassemble une interface React, des salles temps réel propulsées par LiveKit et des fonctions applicatives connectées à Convex.",
+      "p2": "Je le développe seul, de l’interface aux services serveur. Ce travail me permet de traiter des sujets concrets: gestion des permissions du navigateur, accès aux salles, paiement et expérience mobile.",
+      "p3": "La démo crée une nouvelle salle et demande un pseudo avant l’entrée. Le produit évolue progressivement; les pages Fonctionnalités et Tarifs décrivent ce qui est actuellement proposé.",
+      "paragraph1": "VisioConnect est un projet personnel de visioconférence dans le navigateur. Il rassemble une interface React, des salles temps réel propulsées par LiveKit et des fonctions applicatives connectées à Convex.",
+      "paragraph2": "Je le développe seul, de l’interface aux services serveur. Ce travail me permet de traiter des sujets concrets: gestion des permissions du navigateur, accès aux salles, paiement et expérience mobile.",
+      "paragraph3": "La démo crée une nouvelle salle et demande un pseudo avant l’entrée. Le produit évolue progressivement; les pages Fonctionnalités et Tarifs décrivent ce qui est actuellement proposé."
     },
     "values": {
       "title": "Nos Valeurs",
-      "v1_title": "Simplicité Radicale",
-      "v1_text": "Nous croyons que la technologie doit s'effacer pour laisser place à la conversation. Chaque fonctionnalité est conçue pour être intuitive.",
-      "v2_title": "Confidentialité Totale",
-      "v2_text": "Vos données vous appartiennent. Nous ne vendons pas vos informations et nous chiffrons toutes vos communications par défaut.",
-      "v3_title": "Accessibilité Universelle",
-      "v3_text": "Nous travaillons dur pour que notre service fonctionne parfaitement, même sur des connexions lentes ou des appareils plus anciens.",
+      "v1_title": "Accès direct",
+      "v1_text": "La salle de test s’ouvre dans le navigateur et ne demande qu’un pseudo pour l’accès invité.",
+      "v2_title": "Sécurité explicite",
+      "v2_text": "Les jetons d’accès sont signés côté serveur et les flux audio/vidéo sont chiffrés pendant le transport. Le produit ne revendique pas de chiffrement E2E.",
+      "v3_title": "Fonctions progressives",
+      "v3_text": "Les résolutions et permissions dépendent du navigateur, du matériel et de la connexion; la page Fonctionnalités détaille les limites connues.",
       "simplicity": {
-        "title": "Simplicité Radicale",
-        "description": "Nous croyons que la technologie doit s'effacer pour laisser place à la conversation. Chaque fonctionnalité est conçue pour être intuitive."
+        "title": "Accès direct",
+        "description": "La salle de test s’ouvre dans le navigateur et ne demande qu’un pseudo pour l’accès invité."
       },
       "privacy": {
-        "title": "Confidentialité Totale",
-        "description": "Vos données vous appartiennent. Nous ne vendons pas vos informations et nous chiffrons toutes vos communications par défaut."
+        "title": "Sécurité explicite",
+        "description": "Les jetons d’accès sont signés côté serveur et les flux audio/vidéo sont chiffrés pendant le transport. Le produit ne revendique pas de chiffrement E2E."
       },
       "accessibility": {
-        "title": "Accessibilité Universelle",
-        "description": "Nous travaillons dur pour que notre service fonctionne parfaitement, même sur des connexions lentes ou des appareils plus anciens."
+        "title": "Fonctions progressives",
+        "description": "Les résolutions et permissions dépendent du navigateur, du matériel et de la connexion; la page Fonctionnalités détaille les limites connues."
       }
     },
     "stats": {
@@ -1034,8 +1077,8 @@
     },
     "cta": {
       "title": "Essayez par vous-même",
-      "description": "Créez un compte gratuit et lancez une réunion en quelques secondes.",
-      "button": "Essayer gratuitement"
+      "description": "Ouvrez une salle de test dans votre navigateur avec un pseudo.",
+      "button": "Démarrer la démo"
     }
   },
   "architecture": {
@@ -1102,50 +1145,50 @@
   },
   "featuresPage": {
     "hero": {
-      "title": "Fonctionnalités Puissantes",
-      "subtitle": "Tout ce dont vous avez besoin pour des communications vidéo fluides, sécurisées et professionnelles."
+      "title": "Les outils disponibles dans une réunion",
+      "subtitle": "VisioConnect réunit audio et vidéo dans le navigateur, avec partage d’écran, chat et outils de collaboration."
     },
     "items": {
       "hd_video": {
-        "title": "Vidéo HD Cristalline",
-        "desc": "Profitez d'une qualité vidéo haute définition fluide, même avec une bande passante limitée, grâce à notre technologie adaptative."
+        "title": "Audio et vidéo adaptatifs",
+        "desc": "La résolution vidéo s’ajuste au matériel et à la connexion. Le profil courant vise jusqu’à 1080p sur les appareils compatibles."
       },
       "security": {
-        "title": "Sécurité de Pointe",
-        "desc": "Vos conversations sont protégées par un chiffrement de bout en bout et des protocoles de sécurité avancés pour une confidentialité totale."
+        "title": "Accès aux salles contrôlé",
+        "desc": "Les accès aux salles utilisent des jetons LiveKit signés côté serveur. Les flux audio et vidéo sont chiffrés pendant leur transport."
       },
       "performance": {
-        "title": "Performance Ultra-Rapide",
-        "desc": "Une latence minimale et une connexion instantanée pour des échanges naturels, sans décalage ni interruption."
+        "title": "Partage d’écran",
+        "desc": "Partagez une fenêtre, un onglet ou l’écran entier depuis les contrôles de la réunion, selon les permissions du navigateur."
       },
       "group": {
-        "title": "Réunions de Groupe",
-        "desc": "Accueillez de grandes équipes sans compromis sur la qualité. Idéal pour les webinaires, les classes virtuelles et les conférences."
+        "title": "Chat de réunion",
+        "desc": "Échangez des messages avec les participants sans quitter la salle vidéo."
       },
       "global": {
-        "title": "Accessibilité Globale",
-        "desc": "Connectez-vous depuis n'importe où dans le monde. Notre infrastructure distribuée garantit une stabilité optimale."
+        "title": "Tableau blanc collaboratif",
+        "desc": "Utilisez le tableau blanc intégré pour noter des idées ou structurer une discussion en direct."
       },
       "mobile": {
-        "title": "Compatible Mobile",
-        "desc": "Une expérience fluide sur iOS, Android et tablettes. Restez connecté en déplacement avec notre application réactive."
+        "title": "Accès depuis le navigateur",
+        "desc": "Rejoignez une salle depuis un navigateur moderne sans installer d’application dédiée. Les permissions caméra et micro restent contrôlées par le navigateur."
       },
       "admin": {
-        "title": "Contrôles d'Admin",
-        "desc": "Gérez vos réunions avec des outils puissants : salle d'attente, mise en sourdine, exclusion de participants et plus encore."
+        "title": "Contrôles de réunion",
+        "desc": "Activez ou coupez le micro et la caméra, gérez les appareils et quittez la salle depuis la barre de contrôle."
       },
       "audio": {
-        "title": "Audio Haute Fidélité",
-        "desc": "Suppression du bruit de fond et amélioration vocale pour que chaque mot soit entendu clairement."
+        "title": "Réglages audio et vidéo",
+        "desc": "Choisissez les appareils caméra et microphone disponibles dans les paramètres de la salle."
       },
       "ui": {
-        "title": "Interface Intuitive",
-        "desc": "Un design épuré et facile à utiliser qui permet à chacun de se concentrer sur la conversation, pas sur la technologie."
+        "title": "Accès invité pour la démo",
+        "desc": "La salle de test crée une nouvelle session et demande un pseudo avant l’entrée, sans création de compte."
       }
     },
     "cta": {
-      "title": "Prêt à transformer vos communications ?",
-      "description": "Accès gratuit, sans engagement.",
+      "title": "Essayez une salle de test",
+      "description": "Ouvrez une nouvelle salle depuis le navigateur et découvrez les contrôles disponibles.",
       "button": "Commencer Gratuitement"
     },
     "eyebrow": "Fonctionnalités",
@@ -1154,61 +1197,61 @@
     "overview": {
       "title": "Aperçu de la plateforme",
       "quality": "Qualité",
-      "qualityValue": "4K Ultra HD",
+      "qualityValue": "Adaptative",
       "security": "Sécurité",
-      "securityValue": "E2EE",
+      "securityValue": "Transport chiffré",
       "latency": "Latence",
-      "latencyValue": "< 200ms",
+      "latencyValue": "Non mesurée",
       "mobile": "Mobile",
-      "mobileValue": "iOS & Android"
+      "mobileValue": "Navigateur web"
     },
     "props": {
       "0": {
-        "label": "4K",
-        "desc": "Vidéo ultra-haute définition pour des réunions comme en présentiel."
+        "label": "1080p",
+        "desc": "Résolution adaptative jusqu’à 1080p sur le profil général compatible."
       },
       "1": {
-        "label": "E2EE",
-        "desc": "Chiffrement de bout en bout pour une confidentialité absolue."
+        "label": "Jetons LiveKit",
+        "desc": "Les accès aux salles sont signés côté serveur; les médias sont chiffrés pendant le transport."
       },
       "2": {
-        "label": "<200ms",
-        "desc": "Latence ultra-faible pour des échanges naturels en temps réel."
+        "label": "Invités",
+        "desc": "La salle de test accepte un pseudo invité sans inscription préalable."
       },
       "3": {
-        "label": "100+",
-        "desc": "Participants simultanés sans compromis sur la qualité."
+        "label": "Dans le navigateur",
+        "desc": "L’audio, la vidéo et le partage d’écran sont accessibles depuis les contrôles de la salle."
       }
     },
     "core": {
       "0": {
         "tag": "Vidéo",
-        "title": "Vidéo HD Cristalline",
-        "desc": "Profitez d'une qualité vidéo haute définition fluide, même avec une bande passante limitée.",
+        "title": "Audio et vidéo adaptatifs",
+        "desc": "La résolution dépend de la connexion et du matériel utilisé.",
         "bullets": {
-          "0": "Jusqu'à 4K Ultra HD",
-          "1": "Technologie adaptative",
-          "2": "Codec nouvelle génération"
+          "0": "Jusqu’à 1080p sur le profil général",
+          "1": "Résolution adaptée à l’appareil",
+          "2": "Micro et caméra configurables"
         }
       },
       "1": {
         "tag": "Sécurité",
-        "title": "Sécurité de Pointe",
-        "desc": "Chiffrement de bout en bout et protocoles avancés pour une confidentialité totale.",
+        "title": "Accès et transport sécurisés",
+        "desc": "L’accès aux salles repose sur des jetons signés côté serveur; les médias sont chiffrés en transit.",
         "bullets": {
-          "0": "Chiffrement E2EE",
-          "1": "Conformité RGPD",
-          "2": "Authentification MFA"
+          "0": "Jetons LiveKit signés côté serveur",
+          "1": "Chiffrement des médias en transit",
+          "2": "Permissions gérées par le navigateur"
         }
       },
       "2": {
         "tag": "Performance",
-        "title": "Performance Ultra-Rapide",
-        "desc": "Latence minimale et connexion instantanée pour des échanges naturels sans interruption.",
+        "title": "Outils de collaboration",
+        "desc": "Les fonctions de réunion sont regroupées dans la salle, sans installer d’extension.",
         "bullets": {
-          "0": "Latence < 200ms",
-          "1": "Connexion instantanée",
-          "2": "Infrastructure mondiale"
+          "0": "Partage d’écran",
+          "1": "Chat de réunion",
+          "2": "Tableau blanc et sondages"
         }
       },
       "title": "Fonctionnalités principales",
@@ -1216,51 +1259,51 @@
     },
     "tools": {
       "0": {
-        "title": "Réunions de Groupe",
-        "desc": "Accueillez de grandes équipes sans compromis sur la qualité. Idéal pour les webinaires et conférences."
+        "title": "Capacités selon la formule",
+        "desc": "La formule Starter prévoit jusqu’à 3 participants; les limites des offres payantes sont détaillées sur la page Tarifs."
       },
       "1": {
-        "title": "Compatible Mobile",
-        "desc": "Une expérience fluide sur iOS, Android et tablettes. Restez connecté en déplacement."
+        "title": "Depuis un navigateur",
+        "desc": "La salle s’ouvre sur le web; l’accès aux appareils dépend des permissions disponibles dans le navigateur."
       },
       "2": {
-        "title": "Contrôles d'Admin",
-        "desc": "Salle d'attente, mise en sourdine, exclusion de participants et outils de modération avancés."
+        "title": "Contrôles de salle",
+        "desc": "Gérez votre micro, votre caméra, les appareils et le partage depuis la barre de réunion."
       },
       "title": "Outils de collaboration",
-      "subtitle": "Tout ce dont votre équipe a besoin pour travailler ensemble, où qu'elle soit."
+      "subtitle": "Les outils utilisables directement dans une salle VisioConnect."
     },
     "howto": {
       "0": {
-        "title": "Créez votre compte",
-        "desc": "Inscrivez-vous gratuitement en moins de 2 minutes, sans carte bancaire requise."
+        "title": "Ouvrez la démo",
+        "desc": "La démo crée une nouvelle salle de test; aucun compte n’est nécessaire pour l’accès invité."
       },
       "1": {
-        "title": "Configurez votre espace",
-        "desc": "Personnalisez vos réunions et invitez vos collaborateurs en un clic."
+        "title": "Choisissez un pseudo",
+        "desc": "Entrez le nom qui sera affiché dans la salle avant de rejoindre la réunion."
       },
       "2": {
-        "title": "Lancez votre réunion",
-        "desc": "Démarrez instantanément ou planifiez à l'avance depuis n'importe quel appareil."
+        "title": "Autorisez vos appareils",
+        "desc": "Autorisez caméra et microphone dans le navigateur, puis utilisez les contrôles de réunion."
       },
       "title": "Démarrer en 3 étapes",
-      "subtitle": "Simple, rapide et efficace. Rejoignez vos équipes en quelques minutes."
+      "subtitle": "Le parcours invité se fait en quelques étapes depuis le navigateur."
     },
     "usecases": {
       "0": {
-        "title": "Équipes en entreprise",
-        "desc": "Réunions d'équipe, points projet, présentations clients — tout en un seul outil professionnel."
+        "title": "Réunions d’équipe",
+        "desc": "Partagez un lien de salle et utilisez les contrôles audio, vidéo et chat pendant l’échange."
       },
       "1": {
-        "title": "Enseignement à distance",
-        "desc": "Cours interactifs, salles de breakout et outils pédagogiques pour une expérience d'apprentissage enrichie."
+        "title": "Démonstrations produit",
+        "desc": "Présentez un onglet ou une fenêtre avec le partage d’écran intégré au navigateur."
       },
       "2": {
-        "title": "Événements et webinaires",
-        "desc": "Organisez des conférences, formations et événements en ligne pour de larges audiences."
+        "title": "Travail collaboratif",
+        "desc": "Appuyez la discussion avec le chat et le tableau blanc disponibles dans la salle."
       },
-      "title": "Pour tous les usages",
-      "subtitle": "Pour les réunions en petites équipes ou les discussions à distance."
+      "title": "Des usages concrets",
+      "subtitle": "Réunions d’équipe, démonstrations et échanges collaboratifs dans le navigateur."
     }
   },
   "login": {
@@ -1513,56 +1556,39 @@
   },
   "careers": {
     "hero": {
-      "title": "Rejoignez l'aventure VisioConnect",
-      "subtitle": "Construisez avec nous le futur de la collaboration vidéo."
+      "title": "Un projet indépendant, pas une équipe en recrutement.",
+      "subtitle": "VisioConnect est développé seul par Théo Garces. Il n’y a pas de poste ouvert actuellement; les retours et contributions restent les bienvenus."
+    },
+    "projectFacts": {
+      "0": "Projet individuel",
+      "1": "React · LiveKit · Convex",
+      "2": "Retours bienvenus",
+      "3": "Aucun recrutement en cours"
     },
     "values": {
       "0": {
-        "title": "Innovation",
-        "desc": "Nous repoussons constamment les limites de la technologie."
+        "title": "Partir des usages",
+        "desc": "Les choix du projet sont guidés par les besoins concrets d’une réunion dans le navigateur."
       },
       "1": {
         "title": "Transparence",
-        "desc": "Communication ouverte et honnête, en interne et avec nos utilisateurs."
+        "desc": "Les pages du site distinguent les fonctions présentes des pistes qui restent à développer."
       },
       "2": {
-        "title": "Impact",
-        "desc": "Un impact positif sur la façon dont le monde travaille et communique."
+        "title": "Amélioration continue",
+        "desc": "Les retours reproductibles aident à prioriser les corrections et les évolutions."
       },
       "title": "Nos Valeurs"
     },
     "jobs": {
-      "0": {
-        "title": "Développeur Full Stack Senior",
-        "dept": "Ingéniosité",
-        "location": "Paris / Télétravail",
-        "type": "CDI"
-      },
-      "1": {
-        "title": "Product Manager",
-        "dept": "Produit",
-        "location": "Paris",
-        "type": "CDI"
-      },
-      "2": {
-        "title": "Customer Success Manager",
-        "dept": "Sales",
-        "location": "Lyon",
-        "type": "CDI"
-      },
-      "3": {
-        "title": "DevOps Engineer",
-        "dept": "Infrastructure",
-        "location": "Télétravail",
-        "type": "Freelance"
-      },
-      "title": "Postes Ouverts",
-      "apply": "Postuler"
+      "noneTitle": "Aucun poste à pourvoir actuellement",
+      "noneDescription": "Le développement est assuré par Théo Garces en tant que projet individuel. Pour proposer une contribution ou partager un retour, contactez le développeur.",
+      "title": "Situation actuelle"
     },
     "cta": {
-      "title": "Vous ne trouvez pas le poste idéal ?",
-      "description": "Nous sommes toujours à la recherche de talents exceptionnels.",
-      "button": "Candidature spontanée"
+      "title": "Vous souhaitez échanger autour du projet ?",
+      "description": "Une question ou une proposition de contribution peut être envoyée depuis la page contact.",
+      "button": "Contacter le développeur"
     }
   },
   "changelog": {
@@ -1978,7 +2004,7 @@
   "docs": {
     "hero": {
       "title": "Documentation",
-      "subtitle": "Tout ce dont vous avez besoin pour configurer, utiliser et intégrer VisioConnect."
+      "subtitle": "Guides de démarrage, outils de réunion et aperçu de l’architecture actuellement utilisée par VisioConnect."
     },
     "search": "Rechercher dans la documentation...",
     "sections": {
@@ -2012,7 +2038,7 @@
     },
     "cta": {
       "title": "Besoin d'aide supplémentaire ?",
-      "description": "Notre équipe est là pour vous aider 24/7.",
+      "description": "Décrivez la page concernée, les étapes suivies et le message affiché; le projet est développé par une personne indépendante.",
       "button": "Contacter le support"
     }
   },
@@ -2042,14 +2068,14 @@
     },
     "cta": {
       "title": "Vous ne trouvez pas votre réponse ?",
-      "description": "Notre équipe de support est disponible 24/7.",
+      "description": "Je développe VisioConnect seul. Décrivez le problème, la page concernée et les étapes pour le reproduire.",
       "button": "Contacter le Support"
     }
   },
   "status": {
-    "allOperational": "Tous les systèmes sont opérationnels",
+    "monitoringLabel": "Suivi public non connecté",
     "title": "État du Service",
-    "lastUpdate": "Dernière mise à jour : Il y a 2 minutes",
+    "lastUpdate": "Cette page n’est pas reliée à une sonde de disponibilité en temps réel.",
     "operational": "Opérationnel",
     "services": {
       "api": "API VisioConnect",
@@ -2058,8 +2084,20 @@
       "db": "Base de données",
       "ai": "Traitement AI en temps réel"
     },
-    "uptimeTitle": "Disponibilité (30 derniers jours)",
-    "uptimeChart": "Graphique de disponibilité - 99.99% moyenne",
+    "monitoringTitle": "Aucun flux de disponibilité en direct",
+    "monitoringDescription": "Aucune mesure automatisée ni historique public d’incidents n’est publié ici pour le moment. Cette page ne confirme donc pas l’état courant de chaque dépendance.",
+    "reportTitle": "En cas de problème",
+    "reportSteps": {
+      "0": {
+        "title": "Notez les détails utiles",
+        "description": "Relevez l’heure avec votre fuseau, la page concernée, le navigateur et les étapes qui déclenchent le problème."
+      },
+      "1": {
+        "title": "Envoyez un signalement",
+        "description": "Le centre d’aide propose des vérifications courantes et permet de transmettre les informations nécessaires au diagnostic."
+      }
+    },
+    "supportLink": "Ouvrir le centre d’aide",
     "incidents": {
       "0": {
         "date": "15 Février 2024",

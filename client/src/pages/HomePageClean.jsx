@@ -1,48 +1,17 @@
-import React, { useState } from 'react';
-import styled, { css } from 'styled-components';
+import React from 'react';
+import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import HeaderClean from '../components/HeaderClean';
 import FooterClean from '../components/FooterClean';
 import { useTranslation } from '../hooks/useTranslation';
 import { useHomePageData } from '../hooks/useHomePageData';
-import FeaturesCarousel3D from '../components/home/FeaturesCarousel3D';
-import KeyStats from '../components/home/KeyStats';
-import TechBentoGrid from '../components/home/TechBentoGrid';
 import { EditableText } from '../components/Admin/EditableContent';
-import FeaturesTabs from '../components/home/FeaturesTabs';
 import FeatureCard from '../components/home/FeatureCard';
-import TestimonialCard from '../components/home/TestimonialCard';
-import PricingCard from '../components/home/PricingCard';
-import HeroConferenceDemo from '../components/home/HeroConferenceDemo';
+import HomeQuickStart from '../components/home/HomeQuickStart';
 import SEO from '../components/SEO';
 
-import {
-  Video,
-  Users,
-  Shield,
-  Zap,
-  ArrowRight,
-  Sparkles,
-  Globe,
-  Check,
-  Menu,
-  X,
-  Play,
-  Code,
-  Heart,
-  Calendar,
-  Mail,
-  Github,
-  Linkedin,
-  Eye,
-  Server,
-  ChevronLeft,
-  ChevronRight,
-  BarChart,
-  Smartphone,
-  Laptop,
-} from 'lucide-react';
+import { ArrowRight, Check, Play } from 'lucide-react';
 
 /* --- DESIGN SYSTEM CONSTANTS --- */
 const COLORS = {
@@ -330,6 +299,10 @@ const HeroActions = styled.div`
   max-width: 520px;
   min-width: 0;
 
+  @media (max-width: 640px) {
+    display: none;
+  }
+
   @media (max-width: 900px) {
     align-items: stretch;
     margin: 0 auto;
@@ -472,24 +445,22 @@ const CtaTertiary = styled(Link)`
   }
 `;
 
-const HeroImage = styled.div`
-  position: relative;
+const HeroQuickStart = styled.div`
   width: 100%;
-  max-width: 100%;
+  max-width: 520px;
   min-width: 0;
-  min-height: 420px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+`;
 
-  @media (max-width: 640px) {
-    min-height: 300px;
-  }
-
-  @media (max-width: 420px) {
-    min-height: 260px;
-  }
+const HeroEyebrow = styled.p`
+  margin: 0;
+  color: ${COLORS.primary};
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 `;
 
 // --- TRUSTED SECTION ---
@@ -668,231 +639,12 @@ const FeaturesGrid = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-`;
-
-// --- TESTIMONIALS SECTION ---
-const TestimonialsSection = styled.section`
-  padding: 5rem 1.5rem;
-  background-color: ${COLORS.white};
-  border-bottom: 1px solid ${COLORS.border};
-
-  @media (max-width: 640px) {
-    padding: 3rem 1rem;
-  }
-`;
-
-const TestimonialsGrid = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
-
-  @media (max-width: 640px) {
-    gap: 1.25rem;
-  }
-`;
-
-// --- PRICING SECTION ---
-const PricingSectionWrapper = styled.section`
-  padding: 5rem 1.5rem;
-  background-color: ${COLORS.altBackground};
-  border-top: 1px solid ${COLORS.border};
-
-  @media (max-width: 640px) {
-    padding: 3rem 1rem;
-  }
-`;
-
-const PricingGrid = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
     gap: 1.25rem;
-  }
-`;
-
-// --- ABOUT SECTION ---
-const AboutSection = styled.section`
-  padding: 5rem 1.5rem;
-  background-color: ${COLORS.background};
-  border-top: 1px solid ${COLORS.border};
-
-  @media (max-width: 640px) {
-    padding: 3rem 1rem;
-  }
-`;
-
-const AboutContent = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-
-  @media (max-width: 640px) {
-    gap: 2rem;
-  }
-`;
-
-const AboutText = styled.p`
-  font-size: 1.125rem;
-  line-height: 1.8;
-  color: ${COLORS.secondary};
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-
-  @media (max-width: 640px) {
-    font-size: 1rem;
-    line-height: 1.7;
-  }
-`;
-
-const AboutGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 2rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
-
-  @media (max-width: 640px) {
-    gap: 1.25rem;
-  }
-`;
-
-const AboutCard = styled.div`
-  background-color: ${COLORS.white};
-  padding: 2rem;
-  border-radius: 12px;
-  border: 1px solid ${COLORS.border};
-  box-shadow: ${SHADOWS.sm};
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-
-  @media (max-width: 640px) {
-    padding: 1.25rem;
-  }
-`;
-
-const AboutCardTitle = styled.h3`
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: ${COLORS.dark};
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-
-  @media (max-width: 640px) {
-    font-size: 1.2rem;
-  }
-`;
-
-const AboutStatsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 2rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 420px) {
-    gap: 0.75rem;
-  }
-`;
-
-const AboutStat = styled.div`
-  background-color: ${COLORS.white};
-  padding: 1.5rem;
-  border-radius: 8px;
-  text-align: center;
-  border: 1px solid ${COLORS.border};
-  box-shadow: ${SHADOWS.sm};
-
-  @media (max-width: 640px) {
-    padding: 1rem 0.75rem;
-  }
-`;
-
-// --- CONTACT SECTION ---
-const ContactSection = styled.section`
-  padding: 5rem 1.5rem;
-  background-color: ${COLORS.altBackground};
-  border-top: 1px solid ${COLORS.border};
-
-  @media (max-width: 640px) {
-    padding: 3rem 1rem;
-  }
-`;
-
-const ContactContainer = styled.div`
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-`;
-
-const ContactActions = styled.div`
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  margin-top: 2.5rem;
-  flex-wrap: wrap;
-
-  @media (max-width: 640px) {
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-  }
-`;
-
-const ContactLink = styled.a`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: ${COLORS.secondary};
-  transition: all 0.2s;
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  width: 120px;
-
-  &:hover {
-    color: ${COLORS.primary};
-    background-color: ${COLORS.background};
-    border-color: ${COLORS.border};
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 640px) {
-    width: 100px;
-    padding: 1rem 0.5rem;
-    font-size: 0.9rem;
   }
 `;
 
@@ -900,7 +652,7 @@ const ContactLink = styled.a`
 
 export default function HomePageClean() {
   const { t } = useTranslation();
-  const { featuresData, testimonialsData, pricingData, contactLinks } = useHomePageData();
+  const { featuresData } = useHomePageData();
 
   const homeJsonLd = {
     '@context': 'https://schema.org',
@@ -913,7 +665,7 @@ export default function HomePageClean() {
     image: 'https://www.visioconnect.pro/og-default.png',
     inLanguage: ['fr-FR', 'en-US'],
     description:
-      'Plateforme de visioconférence sécurisée P2P avec chiffrement de bout en bout, tableau blanc collaboratif, enregistrements et sous-titres temps réel.',
+      'Plateforme de visioconférence dans le navigateur, avec partage d’écran, chat et collaboration en temps réel.',
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'EUR',
@@ -954,7 +706,7 @@ export default function HomePageClean() {
     <>
       <SEO
         title="Visioconférence en ligne sécurisée & RGPD"
-        description="Visioconférence en ligne sécurisée, sans installation. Chiffrement bout en bout, tableau blanc collaboratif. Alternative française à Zoom, conforme RGPD."
+        description="Essayez une salle de visioconférence dans votre navigateur, sans créer de compte."
         keywords="visioconférence, visioconférence en ligne, visioconférence sécurisée, alternative Zoom, visioconférence française, visio RGPD, réunion en ligne sans installation, tableau blanc collaboratif"
         path="/"
         jsonLd={homeJsonLd}
@@ -966,6 +718,9 @@ export default function HomePageClean() {
         <HeroSection>
           <HeroContainer>
             <HeroContent>
+              <HeroEyebrow>
+                {t('hero.projectEyebrow', 'Projet indépendant développé par Théo Garces')}
+              </HeroEyebrow>
               <HeroHeadline>
                 <EditableText
                   translationKey="hero.titleLine1"
@@ -987,49 +742,33 @@ export default function HomePageClean() {
                 />
               </HeroSubhead>
               <HeroActions>
-                <CtaRow>
-                  <CtaButton to="/signup" $variant="primary" aria-label={t('hero.startFree')}>
-                    {t('hero.startFree')}
-                    <ArrowRight size={16} strokeWidth={2.25} aria-hidden="true" />
-                  </CtaButton>
-
-                  <CtaButton to="/demo?join=1" aria-label={t('hero.testRoom')}>
-                    {t('hero.testRoom')}
-                  </CtaButton>
-                </CtaRow>
-
-                <HeroMeta aria-label="Avantages">
+                <HeroMeta aria-label={t('hero.projectFacts', 'À propos du projet')}>
                   <li>
                     <Check size={14} strokeWidth={2.75} aria-hidden="true" />
-                    Gratuit
+                    {t('hero.factSolo', 'Développé en solo')}
                   </li>
                   <li>
                     <Check size={14} strokeWidth={2.75} aria-hidden="true" />
-                    Aucune carte bancaire
+                    {t('hero.factStack', 'React · LiveKit · Convex')}
                   </li>
                   <li>
                     <Check size={14} strokeWidth={2.75} aria-hidden="true" />
-                    30 s pour démarrer
+                    {t('hero.factGuest', 'Démo sans compte')}
                   </li>
                 </HeroMeta>
 
-                <CtaTertiary to="/demo">
-                  <Play size={12} fill="currentColor" />
-                  {t('hero.watchDemo')} · {t('hero.watchDemoSub')}
+                <CtaTertiary to="#features">
+                  <ArrowRight size={14} aria-hidden="true" />
+                  {t('hero.exploreFeatures', 'Voir les fonctions disponibles')}
                 </CtaTertiary>
               </HeroActions>
             </HeroContent>
 
-            <HeroImage>
-              <HeroConferenceDemo />
-            </HeroImage>
+            <HeroQuickStart>
+              <HomeQuickStart />
+            </HeroQuickStart>
           </HeroContainer>
         </HeroSection>
-
-        <FeaturesCarousel3D />
-
-        {/* FEATURES TABS SECTION */}
-        <FeaturesTabs t={t} />
 
         {/* FEATURES SECTION */}
         <FeaturesSection id="features">
@@ -1060,136 +799,6 @@ export default function HomePageClean() {
             ))}
           </FeaturesGrid>
         </FeaturesSection>
-
-        <TechBentoGrid />
-
-        {/* TESTIMONIALS SECTION */}
-        <TestimonialsSection>
-          <SectionHeader>
-            <SectionTitle>{t('testimonials.title')}</SectionTitle>
-            <SectionSubtitle>{t('testimonials.subtitle')}</SectionSubtitle>
-          </SectionHeader>
-
-          <TestimonialsGrid>
-            {testimonialsData?.map((testimonial, index) => (
-              <TestimonialCard
-                key={index}
-                quote={testimonial.quote}
-                author={testimonial.author}
-                title={testimonial.title}
-                avatar={testimonial.avatar}
-              />
-            ))}
-          </TestimonialsGrid>
-        </TestimonialsSection>
-
-        {/* PRICING SECTION */}
-        <PricingSectionWrapper id="pricing">
-          <SectionHeader>
-            <SectionTitle>{t('pricing.title')}</SectionTitle>
-            <SectionSubtitle>{t('pricing.subtitle')}</SectionSubtitle>
-          </SectionHeader>
-
-          <PricingGrid>
-            {pricingData?.map((plan, index) => (
-              <PricingCard
-                key={index}
-                planName={plan.planName}
-                price={plan.price}
-                description={plan.description}
-                features={Array.isArray(plan.features) ? plan.features : []}
-                ctaText={plan.ctaText}
-                ctaLink={plan.ctaLink}
-                isPopular={plan.isPopular}
-              />
-            ))}
-          </PricingGrid>
-        </PricingSectionWrapper>
-
-        {/* ABOUT SECTION */}
-        <AboutSection id="about">
-          <SectionHeader>
-            <SectionTitle>{t('aboutProject')}</SectionTitle>
-            <AboutText>{t('projectDescription')}</AboutText>
-          </SectionHeader>
-
-          <AboutContent>
-            <AboutGrid>
-              <AboutCard>
-                <AboutCardTitle>
-                  <Eye size={24} color={COLORS.primary} />
-                  {t('myVision')}
-                </AboutCardTitle>
-                <p style={{ color: COLORS.lightText, lineHeight: '1.6' }}>
-                  {t('visionDescription')}
-                </p>
-              </AboutCard>
-              <AboutCard>
-                <AboutCardTitle>
-                  <Server size={24} color={COLORS.primary} />
-                  {t('technologiesUsed')}
-                </AboutCardTitle>
-                <p style={{ color: COLORS.lightText, lineHeight: '1.6' }}>{t('techDescription')}</p>
-              </AboutCard>
-            </AboutGrid>
-
-            <AboutStatsGrid>
-              <AboutStat>
-                <Calendar size={28} color={COLORS.primary} style={{ marginBottom: '0.5rem' }} />
-                <div style={{ fontWeight: '700', fontSize: '1.25rem', color: COLORS.dark }}>
-                  2024
-                </div>
-                <div style={{ fontSize: '0.875rem', color: COLORS.lightText }}>
-                  {t('creationYear')}
-                </div>
-              </AboutStat>
-              <AboutStat>
-                <Code size={28} color={COLORS.primary} style={{ marginBottom: '0.5rem' }} />
-                <div style={{ fontWeight: '700', fontSize: '1.25rem', color: COLORS.dark }}>
-                  {t('philosophyValue')}
-                </div>
-                <div style={{ fontSize: '0.875rem', color: COLORS.lightText }}>
-                  {t('philosophy')}
-                </div>
-              </AboutStat>
-              <AboutStat>
-                <Heart size={28} color={COLORS.primary} style={{ marginBottom: '0.5rem' }} />
-                <div style={{ fontWeight: '700', fontSize: '1.25rem', color: COLORS.dark }}>
-                  100%
-                </div>
-                <div style={{ fontSize: '0.875rem', color: COLORS.lightText }}>
-                  {t('passionLabel')}
-                </div>
-              </AboutStat>
-              <AboutStat>
-                <Globe size={28} color={COLORS.primary} style={{ marginBottom: '0.5rem' }} />
-                <div style={{ fontWeight: '700', fontSize: '1.25rem', color: COLORS.dark }}>
-                  {t('globalValue')}
-                </div>
-                <div style={{ fontSize: '0.875rem', color: COLORS.lightText }}>
-                  {t('scopeLabel')}
-                </div>
-              </AboutStat>
-            </AboutStatsGrid>
-          </AboutContent>
-        </AboutSection>
-
-        {/* CONTACT SECTION */}
-        <ContactSection id="contact">
-          <ContactContainer>
-            <SectionTitle>{t('contactTitle')}</SectionTitle>
-            <SectionSubtitle>{t('contactDescription')}</SectionSubtitle>
-
-            <ContactActions>
-              {contactLinks?.map((link, index) => (
-                <ContactLink key={index} href={link.href} target={link.target} rel={link.rel}>
-                  {link.icon && <link.icon size={24} />}
-                  <span>{link.label}</span>
-                </ContactLink>
-              ))}
-            </ContactActions>
-          </ContactContainer>
-        </ContactSection>
 
         <FooterClean />
       </PageContainer>
