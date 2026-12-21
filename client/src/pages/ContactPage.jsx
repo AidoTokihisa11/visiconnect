@@ -404,7 +404,7 @@ export default function ContactPage() {
     <>
       <SEO
         title="Contact"
-        description="Une question, un partenariat, un signalement ? Contactez l’équipe VisioConnect."
+        description="Contactez le développeur de VisioConnect pour une question, un retour ou un signalement."
         path="/contact"
       />
       <PageLayout>
@@ -458,11 +458,7 @@ export default function ContactPage() {
                   </div>
                   <div className="text-container">
                     <h4>{t('contact.info.hours_title')}</h4>
-                    <p>
-                      Lundi au Vendredi
-                      <br />
-                      09:00 - 18:00 (Paris)
-                    </p>
+                    <p>{t('contact.info.report_text')}</p>
                   </div>
                 </InfoBlock>
               </PanelContent>
@@ -483,7 +479,10 @@ export default function ContactPage() {
                     <div>
                       <strong>{t('contact.form.success_title')}</strong>
                       <br />
-                      Notre équipe reviendra vers vous rapidement.
+                      {t(
+                        'contact.form.success_description',
+                        'Merci, votre message a été transmis.'
+                      )}
                     </div>
                   </AlertBox>
                 )}
@@ -499,7 +498,10 @@ export default function ContactPage() {
                     <div>
                       <strong>{t('contact.form.error_title')}</strong>
                       <br />
-                      Veuillez réessayer ou nous contacter directement par e-mail.
+                      {t(
+                        'contact.form.error_description',
+                        'Veuillez réessayer ou écrire directement par e-mail.'
+                      )}
                     </div>
                   </AlertBox>
                 )}
@@ -555,7 +557,6 @@ export default function ContactPage() {
                     id="company"
                     name="company"
                     placeholder={t('contact.form.company_placeholder')}
-                    required
                   />
                 </FormGroup>
 

@@ -290,13 +290,13 @@ const AboutPageNew = () => {
                 <HeroSubtitle>{t('about.hero.subtitle')}</HeroSubtitle>
               </HeroContent>
               <HeroPanel>
-                <HeroPanelLabel>VisioConnect en chiffres</HeroPanelLabel>
+                <HeroPanelLabel>La pile du projet</HeroPanelLabel>
                 <StatGrid>
                   {[
-                    ['Beta', 'Accès anticipé'],
-                    ['~10', 'Bêta-testeurs actifs'],
-                    ['6', 'Pays disponibles'],
-                    ['99.5%', 'Disponibilité'],
+                    ['React', 'Interface web'],
+                    ['LiveKit', 'Audio et vidéo'],
+                    ['Convex', 'Données'],
+                    ['Clerk + Stripe', 'Compte et paiement'],
                   ].map(([v, l]) => (
                     <HeroStatItem key={l}>
                       <HeroStatValue>{v}</HeroStatValue>
@@ -349,30 +349,11 @@ const AboutPageNew = () => {
               </ValueCard>
             </ValuesGrid>
           </Section>
-          <StatsSection>
-            <StatsGrid>
-              <StatItem>
-                <StatNumber>~10</StatNumber>
-                <StatLabel>{t('about.stats.users')}</StatLabel>
-              </StatItem>
-              <StatItem>
-                <StatNumber>6</StatNumber>
-                <StatLabel>{t('about.stats.countries')}</StatLabel>
-              </StatItem>
-              <StatItem>
-                <StatNumber>99.5%</StatNumber>
-                <StatLabel>{t('about.stats.uptime')}</StatLabel>
-              </StatItem>
-              <StatItem>
-                <StatNumber>24/7</StatNumber>
-                <StatLabel>{t('about.stats.support')}</StatLabel>
-              </StatItem>
-            </StatsGrid>
-          </StatsSection>
           <CallToAction
             title={t('about.cta.title')}
             description={t('about.cta.description')}
             buttonText={t('about.cta.button')}
+            buttonLink="/demo?join=1"
           />{' '}
         </MainContent>
         <FooterClean />
