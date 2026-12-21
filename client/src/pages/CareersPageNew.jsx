@@ -252,42 +252,11 @@ const CultureText = styled.p`
 const CareersPageNew = () => {
   const { t } = useTranslation();
 
-  const JOBS = [
-    {
-      id: 1,
-      title: t('careers.jobs.0.title'),
-      department: t('careers.jobs.0.dept'),
-      location: t('careers.jobs.0.location'),
-      type: t('careers.jobs.0.type'),
-    },
-    {
-      id: 2,
-      title: t('careers.jobs.1.title'),
-      department: t('careers.jobs.1.dept'),
-      location: t('careers.jobs.1.location'),
-      type: t('careers.jobs.1.type'),
-    },
-    {
-      id: 3,
-      title: t('careers.jobs.2.title'),
-      department: t('careers.jobs.2.dept'),
-      location: t('careers.jobs.2.location'),
-      type: t('careers.jobs.2.type'),
-    },
-    {
-      id: 4,
-      title: t('careers.jobs.3.title'),
-      department: t('careers.jobs.3.dept'),
-      location: t('careers.jobs.3.location'),
-      type: t('careers.jobs.3.type'),
-    },
-  ];
-
   return (
     <>
       <SEO
         title="Carrières"
-        description="Rejoignez l’aventure VisioConnect : postes ouverts et culture d’équipe."
+        description="Découvrez le projet VisioConnect, actuellement développé de façon indépendante, et les moyens d’y contribuer."
         path="/careers"
       />
       <PageContainer>
@@ -298,7 +267,7 @@ const CareersPageNew = () => {
               <HeroContent>
                 <HeroEyebrow>
                   <Briefcase size={14} />
-                  {t('careers.eyebrow') || 'Rejoignez-nous'}
+                  {t('careers.eyebrow') || 'Projet indépendant'}
                 </HeroEyebrow>
                 <Title style={{ color: COLORS.dark }}>{t('careers.hero.title')}</Title>
                 <Subtitle>{t('careers.hero.subtitle')}</Subtitle>
@@ -306,15 +275,9 @@ const CareersPageNew = () => {
               <HeroPanel>
                 <PanelLabel>Notre culture</PanelLabel>
                 <HeroCultureGrid>
-                  {[
-                    ['🌍', 'Remote First'],
-                    ['🚀', 'Croissance rapide'],
-                    ['🎯', 'Impact direct'],
-                    ['❤️', 'Bien-être'],
-                  ].map(([e, l]) => (
-                    <HeroCultureCard key={l}>
-                      <div style={{ fontSize: '1.5rem', marginBottom: 4 }}>{e}</div>
-                      {l}
+                  {[0, 1, 2, 3].map((index) => (
+                    <HeroCultureCard key={index}>
+                      {t(`careers.projectFacts.${index}`)}
                     </HeroCultureCard>
                   ))}
                 </HeroCultureGrid>
@@ -346,20 +309,12 @@ const CareersPageNew = () => {
           <Section>
             <SectionTitle>{t('careers.jobs.title')}</SectionTitle>
             <JobList>
-              {JOBS.map((job) => (
-                <JobCard key={job.id}>
-                  <JobInfo>
-                    <JobTitle>{job.title}</JobTitle>
-                    <JobMeta>
-                      <span>{job.department}</span>
-                      <span>•</span>
-                      <span>{job.location}</span>
-                      <JobTag>{job.type}</JobTag>
-                    </JobMeta>
-                  </JobInfo>
-                  <ApplyButton>{t('careers.jobs.apply')}</ApplyButton>
-                </JobCard>
-              ))}
+              <JobCard>
+                <JobInfo>
+                  <JobTitle>{t('careers.jobs.noneTitle')}</JobTitle>
+                  <CultureText>{t('careers.jobs.noneDescription')}</CultureText>
+                </JobInfo>
+              </JobCard>
             </JobList>
           </Section>
 

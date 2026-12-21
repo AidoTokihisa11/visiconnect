@@ -829,15 +829,151 @@ const NavTitle = styled.span`
 `;
 
 /* --- FLAT ARTICLE LIST + QUICK ACCESS SHORTCUTS --- */
-const FLAT_ARTICLES = CATEGORIES.flatMap((cat) =>
+const GUIDE_CATEGORIES = [
+  {
+    id: 'demarrer',
+    icon: Rocket,
+    title: 'Démarrer',
+    articles: [
+      {
+        slug: 'salle-test',
+        title: 'Ouvrir une salle de test',
+        summary: 'Essayez une réunion dans le navigateur sans créer de compte.',
+        steps: [
+          'Ouvrez la page Démo ou choisissez « Démarrer la démo » depuis l’accueil.',
+          'Entrez un pseudo dans le formulaire.',
+          'La démo crée une nouvelle salle et vous y redirige.',
+          'Autorisez la caméra et le micro si vous souhaitez les utiliser.',
+        ],
+        cta: { label: 'Démarrer la démo', to: '/demo?join=1' },
+      },
+      {
+        slug: 'creer-compte',
+        title: 'Créer un compte',
+        summary:
+          'Un compte est nécessaire pour accéder aux fonctions liées à votre profil et à votre abonnement.',
+        steps: [
+          'Ouvrez la page Inscription depuis la navigation.',
+          'Complétez les informations demandées par le formulaire.',
+          'Suivez les étapes de vérification affichées par le service de connexion.',
+        ],
+        cta: { label: 'Créer un compte', to: '/signup' },
+      },
+    ],
+  },
+  {
+    id: 'pendant-reunion',
+    icon: VideoIcon,
+    title: 'Pendant la réunion',
+    articles: [
+      {
+        slug: 'permissions-audio-video',
+        title: 'Autoriser la caméra et le micro',
+        summary:
+          'Les permissions sont gérées par le navigateur et peuvent être modifiées à tout moment.',
+        steps: [
+          'À la demande du navigateur, choisissez Autoriser pour la caméra et le microphone.',
+          'Si vous avez refusé, ouvrez les permissions du site depuis l’icône à gauche de la barre d’adresse.',
+          'Autorisez les appareils puis rechargez la salle.',
+          'Si plusieurs appareils sont branchés, sélectionnez-les dans les paramètres de la réunion.',
+        ],
+      },
+      {
+        slug: 'partage-ecran',
+        title: 'Partager votre écran',
+        summary: 'Le navigateur vous laisse choisir un onglet, une fenêtre ou l’écran entier.',
+        steps: [
+          'Dans la barre de réunion, sélectionnez le contrôle de partage d’écran.',
+          'Choisissez la source dans la fenêtre native du navigateur.',
+          'Confirmez le partage; le navigateur peut demander une autorisation supplémentaire.',
+          'Utilisez de nouveau le contrôle pour arrêter le partage.',
+        ],
+      },
+      {
+        slug: 'chat-tableau-blanc',
+        title: 'Utiliser le chat et le tableau blanc',
+        summary: 'Ouvrez les outils de collaboration depuis les panneaux de la salle.',
+        steps: [
+          'Ouvrez le panneau Chat pour échanger des messages pendant la réunion.',
+          'Ouvrez le tableau blanc pour collaborer sur un espace visuel partagé.',
+          'Les panneaux disponibles dépendent de la configuration de la salle.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'compte-offres',
+    icon: Settings,
+    title: 'Compte et offres',
+    articles: [
+      {
+        slug: 'mot-de-passe-oublie',
+        title: 'Réinitialiser un mot de passe',
+        summary: 'Utilisez le parcours de récupération depuis la page de connexion.',
+        steps: [
+          'Ouvrez la page Connexion et sélectionnez Mot de passe oublié.',
+          'Entrez l’adresse e-mail associée au compte.',
+          'Suivez les instructions reçues par e-mail.',
+        ],
+        cta: { label: 'Réinitialiser le mot de passe', to: '/forgot-password' },
+      },
+      {
+        slug: 'offres-limites',
+        title: 'Comprendre les limites des offres',
+        summary: 'Starter inclut jusqu’à 3 participants et 45 minutes par réunion.',
+        steps: [
+          'Consultez la page Tarifs pour comparer les offres et leurs conditions.',
+          'Vérifiez le nombre maximal de participants et la durée inclus dans la formule.',
+          'Pour une question de facturation, ouvrez votre compte ou contactez le développeur.',
+        ],
+        cta: { label: 'Voir les tarifs', to: '/pricing' },
+      },
+    ],
+  },
+  {
+    id: 'depannage',
+    icon: LifeBuoy,
+    title: 'Dépannage',
+    articles: [
+      {
+        slug: 'micro-camera-bloques',
+        title: 'La caméra ou le micro ne fonctionne pas',
+        summary: 'Vérifiez les permissions du site et l’appareil sélectionné.',
+        steps: [
+          'Confirmez que la caméra ou le micro n’est pas utilisé par une autre application.',
+          'Vérifiez les permissions du navigateur pour le domaine de la réunion.',
+          'Choisissez le bon appareil dans les paramètres de la salle puis rechargez si nécessaire.',
+        ],
+        cta: { label: 'Consulter le centre d’aide', to: '/support' },
+      },
+      {
+        slug: 'probleme-connexion',
+        title: 'Je ne parviens pas à rejoindre une salle',
+        summary: 'Vérifiez le lien, la connexion réseau et les éventuels messages affichés.',
+        steps: [
+          'Ouvrez le lien complet reçu et vérifiez qu’il n’a pas été tronqué.',
+          'Rechargez la page et essayez un navigateur à jour.',
+          'Si le problème persiste, notez l’heure, le navigateur et les étapes pour le reproduire avant de contacter le support.',
+        ],
+        cta: { label: 'Ouvrir le centre d’aide', to: '/support' },
+      },
+    ],
+  },
+];
+
+const FLAT_ARTICLES = GUIDE_CATEGORIES.flatMap((cat) =>
   cat.articles.map((a) => ({ ...a, category: cat }))
 );
 
 const QUICK_ACCESS = [
-  { slug: 'premiere-reunion', icon: PlayCircle, desc: 'Créez et lancez votre première salle.' },
-  { slug: 'inviter-participants', icon: UsersIcon, desc: 'Partagez le lien à votre équipe.' },
-  { slug: 'audio-video', icon: Sparkles, desc: 'Résolvez les problèmes de micro/caméra.' },
-  { slug: 'creer-compte', icon: UserPlus, desc: 'Inscription en 30 secondes.' },
+  { slug: 'salle-test', icon: PlayCircle, desc: 'Ouvrez une salle avec un pseudo.' },
+  { slug: 'partage-ecran', icon: UsersIcon, desc: 'Partagez une fenêtre ou un onglet.' },
+  { slug: 'permissions-audio-video', icon: Sparkles, desc: 'Configurez caméra et micro.' },
+  {
+    slug: 'creer-compte',
+    icon: UserPlus,
+    desc: 'Créez un compte pour les fonctions liées au profil.',
+  },
 ];
 
 /* --- COMPONENT --- */
@@ -864,8 +1000,8 @@ const UserGuidePageNew = () => {
   // Recherche — filtre la sidebar
   const filteredCategories = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return CATEGORIES;
-    return CATEGORIES.map((cat) => ({
+    if (!q) return GUIDE_CATEGORIES;
+    return GUIDE_CATEGORIES.map((cat) => ({
       ...cat,
       articles: cat.articles.filter((a) => {
         const haystack = (a.title + ' ' + a.summary + ' ' + a.steps.join(' ')).toLowerCase();
@@ -1038,7 +1174,7 @@ const UserGuidePageNew = () => {
                   Toutes les catégories
                 </QuickAccessTitle>
                 <QuickGrid>
-                  {CATEGORIES.map((cat) => {
+                  {GUIDE_CATEGORIES.map((cat) => {
                     const Icon = cat.icon;
                     return (
                       <>

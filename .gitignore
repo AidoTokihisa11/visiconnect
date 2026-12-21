@@ -109,6 +109,10 @@ coverage/
 # Optional eslint cache
 .eslintcache
 
+# Temporary patch captures and worktree artifacts
+*.patch
+Capture d'écran*.png
+
 # TypeScript cache
 *.tsbuildinfo
 
