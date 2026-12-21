@@ -33,25 +33,23 @@ export const CookieBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 150, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className="fixed bottom-0 left-0 right-0 z-[9999] p-4 md:p-6 flex justify-center items-end pointer-events-none"
+          className="fixed bottom-0 left-0 right-0 z-[9999] p-2 sm:p-3 flex justify-center items-end pointer-events-none"
         >
-          <div className="bg-white border border-slate-200 shadow-2xl rounded-2xl w-full max-w-4xl p-5 md:p-6 pointer-events-auto flex flex-col gap-6">
+          <div className="bg-white border border-slate-200 shadow-xl rounded-xl w-full max-w-6xl max-h-[40dvh] overflow-y-auto p-2 sm:max-h-none sm:p-4 pointer-events-auto flex flex-col lg:flex-row lg:items-center gap-2 sm:gap-3">
             {/* Haut de la modale */}
-            <div className="flex flex-col md:flex-row gap-6 items-center">
+            <div className="flex flex-col sm:flex-row gap-3 items-center min-w-0 flex-1">
               {/* Texte et Infos */}
               <div className="flex-1 flex gap-4">
                 <div className="hidden sm:flex h-12 w-12 bg-blue-50 text-blue-600 rounded-full items-center justify-center flex-shrink-0">
                   <Shield size={24} />
                 </div>
                 <div className="flex flex-col">
-                  <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
-                    <Shield size={20} className="sm:hidden text-blue-600" />
+                  <h3 className="text-sm sm:text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
+                    <Shield size={16} className="sm:hidden text-blue-600" />
                     Respect de votre vie privée
                   </h3>
-                  <p className="text-sm text-slate-500 leading-relaxed">
-                    Nous utilisons des cookies pour assurer le bon fonctionnement du site,
-                    personnaliser votre expérience et analyser notre trafic. Vous pouvez choisir
-                    d'accepter ou de configurer vos préférences ci-dessous.
+                  <p className="text-[11px] sm:text-sm text-slate-500 leading-snug sm:leading-relaxed">
+                    Cookies essentiels au fonctionnement. Les autres sont facultatifs.
                     <a
                       href="/privacy"
                       className="text-blue-600 hover:underline ml-1 font-medium z-10 relative"
@@ -64,27 +62,32 @@ export const CookieBanner = () => {
 
               {/* Boutons d'Action Principaux */}
               {!showDetails && (
-                <div className="flex flex-col sm:flex-row w-full md:w-auto gap-3 flex-shrink-0 relative z-10">
+                <div
+                  className="grid sm:flex w-full lg:w-auto gap-1 sm:gap-2 flex-shrink-0 relative z-10"
+                  style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}
+                >
                   <button
                     onClick={() => setShowDetails(true)}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium transition-colors flex items-center justify-center gap-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
+                    className="px-1.5 sm:px-3 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium transition-colors flex items-center justify-center gap-1 sm:gap-2 text-[10px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
                   >
                     <Settings size={16} />
                     Personnaliser
                   </button>
                   <button
                     onClick={rejectAll}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium transition-colors flex items-center justify-center gap-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
+                    className="px-1.5 sm:px-3 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium transition-colors flex items-center justify-center gap-1 sm:gap-2 text-[10px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
                   >
                     <X size={16} />
-                    Tout refuser
+                    <span className="hidden sm:inline">Tout refuser</span>
+                    <span className="sm:hidden">Refuser</span>
                   </button>
                   <button
                     onClick={acceptAll}
-                    className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm shadow-blue-200 transition-all flex items-center justify-center gap-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="px-1.5 sm:px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm shadow-blue-200 transition-colors flex items-center justify-center gap-1 sm:gap-2 text-[10px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
                   >
                     <Check size={16} />
-                    Tout Accepter
+                    <span className="hidden sm:inline">Tout Accepter</span>
+                    <span className="sm:hidden">Accepter</span>
                   </button>
                 </div>
               )}
@@ -117,8 +120,10 @@ export const CookieBanner = () => {
                     </div>
 
                     {/* Catégorie Préférences */}
-                    <div
-                      className="bg-white rounded-xl p-4 border border-slate-200 flex gap-4 cursor-pointer hover:bg-slate-50 transition-colors"
+                    <button
+                      type="button"
+                      aria-pressed={preferences}
+                      className="bg-white rounded-lg p-3 border border-slate-200 flex gap-4 cursor-pointer hover:bg-slate-50 transition-colors text-left w-full"
                       onClick={() => setPreferences(!preferences)}
                     >
                       <div className="flex-1">
@@ -135,11 +140,13 @@ export const CookieBanner = () => {
                           d'une visite à l'autre.
                         </p>
                       </div>
-                    </div>
+                    </button>
 
                     {/* Catégorie Analytics */}
-                    <div
-                      className="bg-white rounded-xl p-4 border border-slate-200 flex gap-4 cursor-pointer hover:bg-slate-50 transition-colors"
+                    <button
+                      type="button"
+                      aria-pressed={analytics}
+                      className="bg-white rounded-lg p-3 border border-slate-200 flex gap-4 cursor-pointer hover:bg-slate-50 transition-colors text-left w-full"
                       onClick={() => setAnalytics(!analytics)}
                     >
                       <div className="flex-1">
@@ -156,11 +163,13 @@ export const CookieBanner = () => {
                           visites de manière anonymisée.
                         </p>
                       </div>
-                    </div>
+                    </button>
 
                     {/* Catégorie Marketing */}
-                    <div
-                      className="bg-white rounded-xl p-4 border border-slate-200 flex gap-4 cursor-pointer hover:bg-slate-50 transition-colors"
+                    <button
+                      type="button"
+                      aria-pressed={marketing}
+                      className="bg-white rounded-lg p-3 border border-slate-200 flex gap-4 cursor-pointer hover:bg-slate-50 transition-colors text-left w-full"
                       onClick={() => setMarketing(!marketing)}
                     >
                       <div className="flex-1">
@@ -176,7 +185,7 @@ export const CookieBanner = () => {
                           Cookies de ciblage utilisés par nos partenaires publicitaires.
                         </p>
                       </div>
-                    </div>
+                    </button>
                   </div>
 
                   <div className="flex flex-col sm:flex-row justify-end gap-3 mt-4 pt-4 border-t border-slate-100">

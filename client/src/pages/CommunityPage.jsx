@@ -15,8 +15,6 @@ const COLORS = {
   white: 'hsl(var(--card))',
   border: 'hsl(var(--border))',
   success: '#16a34a',
-  discord: '#5865F2',
-  twitter: '#1DA1F2',
   linkedin: '#0A66C2',
 };
 
@@ -167,7 +165,7 @@ const TopicItem = styled.div`
 const TopicTitle = styled.div`
   font-weight: 500;
   color: ${COLORS.primary};
-  cursor: pointer;
+  cursor: default;
 `;
 
 const TopicMeta = styled.div`
@@ -181,8 +179,8 @@ const CommunityPage = () => {
   return (
     <>
       <SEO
-        title="Communauté"
-        description="Participez à la communauté VisioConnect : forums, événements et échanges."
+        title="Contribuer au projet VisioConnect"
+        description="Suivez le développement de VisioConnect, signalez un problème ou partagez une proposition."
         path="/community"
       />
       <PageContainer>
@@ -195,28 +193,38 @@ const CommunityPage = () => {
 
           <CommunityGrid>
             <CommunityCard>
-              <IconWrapper bgColor={COLORS.discord}>💬</IconWrapper>
+              <IconWrapper bgColor="#0f172a">⌘</IconWrapper>
               <CardTitle>{t('community.social.discord.title')}</CardTitle>
               <CardText>{t('community.social.discord.desc')}</CardText>
-              <ActionButton href="#" color={COLORS.discord}>
+              <ActionButton
+                href="https://github.com/AidoTokihisa11"
+                target="_blank"
+                rel="noreferrer"
+                color="#0f172a"
+              >
                 {t('community.social.discord.button')}
               </ActionButton>
             </CommunityCard>
 
             <CommunityCard>
-              <IconWrapper bgColor={COLORS.twitter}>🐦</IconWrapper>
+              <IconWrapper bgColor={COLORS.linkedin}>💼</IconWrapper>
               <CardTitle>{t('community.social.twitter.title')}</CardTitle>
               <CardText>{t('community.social.twitter.desc')}</CardText>
-              <ActionButton href="#" color={COLORS.twitter}>
+              <ActionButton
+                href="https://linkedin.com/in/theo-garces"
+                target="_blank"
+                rel="noreferrer"
+                color={COLORS.linkedin}
+              >
                 {t('community.social.twitter.button')}
               </ActionButton>
             </CommunityCard>
 
             <CommunityCard>
-              <IconWrapper bgColor={COLORS.linkedin}>💼</IconWrapper>
+              <IconWrapper bgColor="#2563eb">✉</IconWrapper>
               <CardTitle>{t('community.social.linkedin.title')}</CardTitle>
               <CardText>{t('community.social.linkedin.desc')}</CardText>
-              <ActionButton href="#" color={COLORS.linkedin}>
+              <ActionButton href="mailto:contact@visioconnect.pro" color="#2563eb">
                 {t('community.social.linkedin.button')}
               </ActionButton>
             </CommunityCard>
@@ -225,7 +233,12 @@ const CommunityPage = () => {
           <ForumSection>
             <ForumHeader>
               <CardTitle style={{ marginBottom: 0 }}>{t('community.forum.title')}</CardTitle>
-              <ActionButton href="#" style={{ fontSize: '0.9rem', padding: '8px 16px' }}>
+              <ActionButton
+                href="https://github.com/AidoTokihisa11"
+                target="_blank"
+                rel="noreferrer"
+                style={{ fontSize: '0.9rem', padding: '8px 16px' }}
+              >
                 {t('community.forum.viewAll')}
               </ActionButton>
             </ForumHeader>
