@@ -89,6 +89,26 @@ const HeroPanel = styled.div`
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
   animation: ${floatIn} 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 `;
+
+const StackList = styled.div`
+  display: grid;
+  gap: 0.8rem;
+`;
+
+const StackItem = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid ${COLORS.border};
+  color: ${COLORS.lightText};
+  font-size: 0.85rem;
+
+  strong {
+    color: ${COLORS.dark};
+    text-align: right;
+  }
+`;
 const PanelTitle = styled.div`
   font-size: 0.75rem;
   font-weight: 800;
@@ -97,29 +117,6 @@ const PanelTitle = styled.div`
   color: ${COLORS.lightText};
   margin-bottom: 1rem;
 `;
-const StatRow = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.75rem;
-`;
-const StatBox = styled.div`
-  background: #fff;
-  border: 1px solid ${COLORS.border};
-  border-radius: 12px;
-  padding: 0.9rem;
-  text-align: center;
-  strong {
-    display: block;
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: ${COLORS.primary};
-  }
-  span {
-    font-size: 0.72rem;
-    color: ${COLORS.lightText};
-  }
-`;
-
 const Title = styled.h1`
   font-size: clamp(2.5rem, 5vw, 4.2rem);
   font-weight: 700;
@@ -194,6 +191,25 @@ const IntegrationDesc = styled.p`
   margin-bottom: 24px;
 `;
 
+const IntegrationStatus = styled.span`
+  margin-top: auto;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 650;
+`;
+
+const CategoryFilter = styled.div`
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding: 0 24px;
+  flex-wrap: wrap;
+`;
+
 const InstallButton = styled.button`
   margin-top: auto;
   background-color: ${COLORS.white};
@@ -212,48 +228,22 @@ const InstallButton = styled.button`
   }
 `;
 
-const CategoryFilter = styled.div`
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 40px;
-  padding: 0 24px;
-  flex-wrap: wrap;
-`;
-
-const FilterButton = styled.button`
-  background: ${(props) => (props.active ? COLORS.dark : COLORS.white)};
-  color: ${(props) => (props.active ? COLORS.white : COLORS.text)};
-  border: 1px solid ${(props) => (props.active ? COLORS.dark : COLORS.border)};
-  padding: 8px 24px;
-  border-radius: 9999px;
-  font-weight: 500;
-  cursor: pointer;
-
-  &:hover {
-    background: ${(props) => (props.active ? COLORS.dark : '#f1f5f9')};
-  }
-`;
-
 const IntegrationsPage = () => {
   const { t } = useTranslation();
 
   const INTEGRATIONS = [
-    { name: 'Slack', desc: t('integrations.items.slack.desc'), icon: '💬' },
-    { name: 'Google Calendar', desc: t('integrations.items.google_calendar.desc'), icon: '📅' },
-    { name: 'Microsoft Teams', desc: t('integrations.items.teams.desc'), icon: '👥' },
-    { name: 'Trello', desc: t('integrations.items.trello.desc'), icon: '📋' },
-    { name: 'Notion', desc: t('integrations.items.notion.desc'), icon: '📝' },
-    { name: 'Figma', desc: t('integrations.items.figma.desc'), icon: '🎨' },
-    { name: 'Zapier', desc: t('integrations.items.zapier.desc'), icon: '⚡' },
-    { name: 'Salesforce', desc: t('integrations.items.salesforce.desc'), icon: '☁️' },
+    { name: 'LiveKit', desc: t('integrations.items.livekit.desc'), icon: 'LK' },
+    { name: 'Clerk', desc: t('integrations.items.clerk.desc'), icon: 'ID' },
+    { name: 'Convex', desc: t('integrations.items.convex.desc'), icon: 'DB' },
+    { name: 'Stripe', desc: t('integrations.items.stripe.desc'), icon: '$' },
+    { name: 'Resend', desc: t('integrations.items.resend.desc'), icon: '@' },
   ];
 
   return (
     <>
       <SEO
         title="Intégrations"
-        description="Connectez VisioConnect à vos outils favoris : Slack, Google Agenda, Notion et plus."
+        description="Découvrez les services actuellement utilisés par VisioConnect pour les réunions, l’authentification, les données, les paiements et les e-mails."
         path="/integrations"
       />
       <PageContainer>
@@ -264,34 +254,31 @@ const IntegrationsPage = () => {
               <HeroLeft>
                 <HeroEyebrow>
                   <Puzzle size={14} />
-                  Intégrations
+                  {t('integrations.eyebrow', 'Pile technique')}
                 </HeroEyebrow>
                 <Title>{t('integrations.hero.title')}</Title>
                 <Subtitle>{t('integrations.hero.subtitle')}</Subtitle>
-                <CategoryFilter>
-                  <FilterButton active>{t('integrations.filters.all')}</FilterButton>
-                  <FilterButton>{t('integrations.filters.communication')}</FilterButton>
-                  <FilterButton>{t('integrations.filters.productivity')}</FilterButton>
-                  <FilterButton>{t('integrations.filters.crm')}</FilterButton>
-                  <FilterButton>{t('integrations.filters.development')}</FilterButton>
-                </CategoryFilter>
               </HeroLeft>
               <HeroPanel>
-                <PanelTitle>Écosystème</PanelTitle>
-                <StatRow>
-                  <StatBox>
-                    <strong>50+</strong>
-                    <span>Intégrations</span>
-                  </StatBox>
-                  <StatBox>
-                    <strong>5</strong>
-                    <span>Catégories</span>
-                  </StatBox>
-                  <StatBox>
-                    <strong>API</strong>
-                    <span>Ouverte</span>
-                  </StatBox>
-                </StatRow>
+                <PanelTitle>{t('integrations.stackTitle', 'Rôle de chaque couche')}</PanelTitle>
+                <StackList>
+                  <StackItem>
+                    <span>Interface</span>
+                    <strong>React + Vite</strong>
+                  </StackItem>
+                  <StackItem>
+                    <span>Temps réel</span>
+                    <strong>LiveKit</strong>
+                  </StackItem>
+                  <StackItem>
+                    <span>Identité et données</span>
+                    <strong>Clerk + Convex</strong>
+                  </StackItem>
+                  <StackItem>
+                    <span>Paiement et e-mail</span>
+                    <strong>Stripe + Resend</strong>
+                  </StackItem>
+                </StackList>
               </HeroPanel>
             </HeroInner>
           </Hero>
@@ -302,7 +289,9 @@ const IntegrationsPage = () => {
                 <IconWrapper>{app.icon}</IconWrapper>
                 <IntegrationName>{app.name}</IntegrationName>
                 <IntegrationDesc>{app.desc}</IntegrationDesc>
-                <InstallButton>{t('integrations.install')}</InstallButton>
+                <IntegrationStatus>
+                  {t('integrations.currentlyUsed', 'Utilisé dans le projet')}
+                </IntegrationStatus>
               </IntegrationCard>
             ))}
           </IntegrationsGrid>

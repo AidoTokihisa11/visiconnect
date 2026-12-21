@@ -523,7 +523,11 @@ const PricingPage = () => {
                 <Check size={18} /> {t('pricing.features.cloud5gb', '5 Go de stockage Cloud')}
               </FeatureItem>
               <FeatureItem>
-                <Check size={18} /> {t('pricing.features.prioritySupport', 'Support Prioritaire')}
+                <Check size={18} />{' '}
+                {t('pricing.features.prioritySupport', 'Support par e-mail sous 24 h')}
+              </FeatureItem>
+              <FeatureItem>
+                <Check size={18} /> {t('pricing.features.recording', 'Enregistrement')}
               </FeatureItem>
               <FeatureItem>
                 <Check size={18} />{' '}
@@ -555,14 +559,15 @@ const PricingPage = () => {
                 <Check size={18} /> {t('pricing.features.unlimitedStorage', 'Stockage illimité')}
               </FeatureItem>
               <FeatureItem>
-                <Check size={18} /> {t('pricing.features.breakout_rooms')}
-              </FeatureItem>
-              <FeatureItem>
-                <Check size={18} /> {t('pricing.features.ssoAdmin', 'SSO & Admin Avancé')}
+                <Check size={18} /> {t('pricing.features.recording', 'Enregistrement')}
               </FeatureItem>
               <FeatureItem>
                 <Check size={18} />{' '}
                 {t('pricing.features.unlimitedTranscriptions', 'Transcriptions Illimitées')}
+              </FeatureItem>
+              <FeatureItem>
+                <Check size={18} />{' '}
+                {t('pricing.features.dedicatedSupport', 'Support téléphonique dédié')}
               </FeatureItem>
             </FeatureList>
             <PlanButton to="#" className="outline" onClick={(e) => handleSubscribe(e, 'business')}>
@@ -598,20 +603,24 @@ const PricingPage = () => {
                 </tr>
                 <tr>
                   <td>{t('pricing.compare.quality')}</td>
-                  <td>720p</td>
-                  <td>1080p</td>
-                  <td>4K ({t('pricing.compare.if_available')})</td>
+                  <td colSpan={3}>{t('pricing.compare.adaptive')}</td>
                 </tr>
                 <tr>
                   <td>{t('pricing.compare.support')}</td>
                   <td>{t('pricing.compare.support_community')}</td>
-                  <td>Email (24h)</td>
+                  <td>{t('pricing.features.supportEmail24h', 'E-mail sous 24 h')}</td>
                   <td>{t('pricing.compare.support_phone')}</td>
                 </tr>
                 <tr>
                   <td>{t('pricing.compare.recording')}</td>
                   <td>-</td>
-                  <td>5 Go</td>
+                  <td>{t('pricing.compare.included')}</td>
+                  <td>{t('pricing.compare.included')}</td>
+                </tr>
+                <tr>
+                  <td>{t('pricing.compare.storage')}</td>
+                  <td>-</td>
+                  <td>{t('pricing.features.cloud5gb')}</td>
                   <td>{t('pricing.compare.unlimited')}</td>
                 </tr>
                 <tr>
@@ -619,12 +628,6 @@ const PricingPage = () => {
                   <td>-</td>
                   <td>10 {t('pricing.compare.hours')}</td>
                   <td>{t('pricing.compare.unlimited')}</td>
-                </tr>
-                <tr>
-                  <td>SSO (Single Sign-On)</td>
-                  <td>-</td>
-                  <td>-</td>
-                  <td>{t('pricing.compare.included')}</td>
                 </tr>
               </tbody>
             </Table>

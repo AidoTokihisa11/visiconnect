@@ -17,13 +17,36 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       reportsDirectory: './coverage',
-      include: ['src/lib/**/*.{js,jsx}', 'src/components/**/*.{js,jsx}'],
+      // Périmètre mesuré : logique métier et composants testables en jsdom.
+      // Les modules temps réel (WebRTC/LiveKit/tldraw) sont couverts par les
+      // tests E2E Playwright, pas par les tests unitaires.
+      include: [
+        'src/lib/utils.js',
+        'src/lib/apiClient.js',
+        'src/lib/stripeErrors.js',
+        'src/config/**/*.js',
+        'src/i18n/translationService.js',
+        'src/contexts/LanguageContext.jsx',
+        'src/hooks/useFormPersistence.js',
+        'src/hooks/useTranslation.js',
+        'src/components/SEO.jsx',
+        'src/components/ScrollToTop.jsx',
+        'src/components/Notification.jsx',
+        'src/components/ui/button.jsx',
+        'src/components/ui/HelpPopover.jsx',
+      ],
       exclude: [
         'src/**/*.styles.js',
         'src/**/*.test.{js,jsx}',
         'src/**/*.spec.{js,jsx}',
         'src/**/index.{js,jsx}',
       ],
+      thresholds: {
+        statements: 70,
+        branches: 70,
+        functions: 60,
+        lines: 70,
+      },
     },
   },
 });

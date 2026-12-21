@@ -80,96 +80,97 @@ const SecurityPage = () => {
   const { t } = useTranslation();
 
   return (
-    <LegalLayout title={t('securityPageTitle')} lastUpdated="21 Février 2024">
+    <LegalLayout title={t('securityPageTitle')} lastUpdated="20 décembre 2026">
       <SEO
         title="Sécurité"
-        description="Comment VisioConnect protège vos données : chiffrement, hébergement UE et bonnes pratiques."
+        description="Mesures de sécurité présentes dans VisioConnect : accès aux salles, chiffrement en transit et protections serveur."
         path="/security"
       />
       <Paragraph>
-        La sécurité est au cœur de l'architecture de VisioConnect. Nous utilisons les technologies
-        les plus avancées pour garantir la confidentialité, l'intégrité et la disponibilité de vos
-        données.
+        Cette page décrit les protections visibles dans le code actuel de VisioConnect. Elles
+        réduisent certains risques, mais ne constituent ni une certification ni une garantie
+        d’absence d’incident.
       </Paragraph>
 
       <Grid>
         <FeatureCard>
           <FeatureHeader>
             <Lock size={24} />
-            <FeatureTitle>Chiffrement de bout en bout</FeatureTitle>
+            <FeatureTitle>Accès aux salles</FeatureTitle>
           </FeatureHeader>
           <FeatureText>
-            Toutes vos communications vidéo et audio sont chiffrées de bout en bout utilisant le
-            protocole WebRTC. Vos échanges restent privés et inaccessibles, même pour nous.
+            Le serveur signe les jetons LiveKit à partir de secrets conservés côté serveur. Les
+            identifiants de signature ne sont pas fournis au navigateur.
           </FeatureText>
         </FeatureCard>
 
         <FeatureCard>
           <FeatureHeader>
             <Shield size={24} />
-            <FeatureTitle>Protection des données</FeatureTitle>
+            <FeatureTitle>Chiffrement des médias en transit</FeatureTitle>
           </FeatureHeader>
           <FeatureText>
-            Vos données personnelles sont stockées sur des serveurs sécurisés en Europe, conformes
-            aux normes ISO 27001 et SOC 2.
+            Les flux audio et vidéo sont chiffrés pendant leur transport. VisioConnect ne présente
+            pas ce mécanisme comme un chiffrement de bout en bout (E2E).
           </FeatureText>
         </FeatureCard>
 
         <FeatureCard>
           <FeatureHeader>
             <Activity size={24} />
-            <FeatureTitle>Surveillance 24/7</FeatureTitle>
+            <FeatureTitle>Protections des routes serveur</FeatureTitle>
           </FeatureHeader>
           <FeatureText>
-            Notre équipe de sécurité surveille en permanence nos systèmes pour détecter et prévenir
-            toute tentative d'intrusion ou activité suspecte.
+            Les routes serveur utilisent notamment une validation des entrées, une politique CORS,
+            une limitation de débit et des en-têtes HTTP de sécurité.
           </FeatureText>
         </FeatureCard>
 
         <FeatureCard>
           <FeatureHeader>
             <Eye size={24} />
-            <FeatureTitle>Transparence</FeatureTitle>
+            <FeatureTitle>Secrets et journaux</FeatureTitle>
           </FeatureHeader>
           <FeatureText>
-            Nous publions régulièrement des rapports de transparence et nous nous soumettons à des
-            audits de sécurité indépendants.
+            Les clés de service restent dans les variables d’environnement côté serveur. Les
+            journaux applicatifs sont configurés pour masquer certaines données sensibles.
           </FeatureText>
         </FeatureCard>
       </Grid>
 
-      <SectionTitle>Conformité et Certifications</SectionTitle>
+      <SectionTitle>Portée et limites</SectionTitle>
       <Paragraph>
-        Nous nous engageons à respecter les normes internationales les plus strictes en matière de
-        sécurité et de confidentialité.
+        Aucune certification ISO 27001 ou SOC 2, disponibilité garantie, surveillance 24/7 ou
+        programme Bug Bounty n’est publiée ici. Pour les règles de traitement des données, consultez
+        la politique de confidentialité et les conditions d’utilisation.
       </Paragraph>
 
       <BadgeGrid>
         <Badge>
           <CheckCircle2 size={20} />
-          RGPD Compliant
+          Jetons signés côté serveur
         </Badge>
         <Badge>
           <CheckCircle2 size={20} />
-          ISO 27001
+          Validation des entrées
         </Badge>
         <Badge>
           <CheckCircle2 size={20} />
-          SOC 2 Type II
+          Limitation de débit
         </Badge>
       </BadgeGrid>
 
-      <SectionTitle>Signalement de vulnérabilités</SectionTitle>
+      <SectionTitle>Signalement responsable</SectionTitle>
       <Paragraph>
-        Si vous découvrez une vulnérabilité de sécurité sur VisioConnect, nous vous encourageons à
-        nous la signaler immédiatement. Nous avons un programme de Bug Bounty pour récompenser les
-        chercheurs en sécurité.
+        Si vous repérez un problème de sécurité, contactez le développeur avant toute divulgation
+        publique. Indiquez la page concernée, les étapes de reproduction et l’impact observé. Ne
+        joignez pas de données personnelles ou de secrets réels.
       </Paragraph>
 
       <CallToAction
         title="Une question de sécurité ?"
-        description="Notre équipe de sécurité est à votre écoute pour toute question technique."
-        buttonText="Contacter la Sécurité"
+        description="Écrivez au développeur avec les détails nécessaires pour examiner le problème."
+        buttonText="Contacter le développeur"
         buttonLink="/contact"
       />
     </LegalLayout>

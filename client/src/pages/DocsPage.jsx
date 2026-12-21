@@ -1512,54 +1512,187 @@ services:
 };
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
+const VERIFIED_DOCS = {
+  'getting-started': {
+    group: 'Guide utilisateur',
+    title: 'Démarrer avec VisioConnect',
+    subtitle: 'Le parcours de test et les prérequis utiles avant de rejoindre une salle.',
+    steps: [
+      'Ouvrez /demo?join=1 pour lancer le parcours invité ou créez un compte depuis /signup.',
+      'Pour la démo, entrez un pseudo; une nouvelle salle est créée à chaque lancement.',
+      'Autorisez le microphone et la caméra dans le navigateur si vous souhaitez les utiliser.',
+      'Une fois dans la salle, partagez son lien avec les personnes que vous souhaitez inviter.',
+    ],
+    noteTitle: 'À savoir',
+    note: 'Les fonctions disponibles et les limites par formule sont décrites sur les pages Fonctionnalités et Tarifs.',
+  },
+  meetings: {
+    group: 'Guide utilisateur',
+    title: 'Utiliser les outils de réunion',
+    subtitle: 'Les actions accessibles depuis la salle VisioConnect.',
+    steps: [
+      'Activez ou désactivez le microphone et la caméra depuis la barre de contrôle.',
+      'Utilisez les paramètres de la salle pour choisir un autre appareil audio ou vidéo.',
+      'Démarrez le partage d’écran puis sélectionnez une fenêtre, un onglet ou l’écran entier dans le navigateur.',
+      'Ouvrez les panneaux Chat ou Tableau blanc pour collaborer pendant l’appel.',
+    ],
+    noteTitle: 'Permissions du navigateur',
+    note: 'Si un appareil est bloqué, autorisez-le dans les permissions du site puis rechargez la salle.',
+  },
+  account: {
+    group: 'Compte',
+    title: 'Compte et facturation',
+    subtitle: 'Les fonctions associées à votre identité et à votre formule.',
+    steps: [
+      'Créez un compte ou connectez-vous depuis les pages dédiées; l’authentification est fournie par Clerk.',
+      'Ouvrez /account pour consulter les options de profil et de facturation disponibles.',
+      'Pour réinitialiser votre mot de passe, utilisez le parcours /forgot-password.',
+      'Comparez les plafonds et options dans /pricing avant de changer de formule.',
+    ],
+    noteTitle: 'Accès invité',
+    note: 'Le parcours de démonstration accepte un pseudo sans créer de compte; les fonctions de compte et de paiement nécessitent une connexion.',
+  },
+  'api-auth': {
+    group: 'Architecture applicative',
+    title: 'Authentification et accès aux salles',
+    subtitle: 'Le navigateur ne reçoit pas les secrets utilisés pour signer les accès vidéo.',
+    steps: [
+      'Clerk gère l’identité et les sessions utilisateur.',
+      'Le client demande au serveur les informations nécessaires pour rejoindre une salle LiveKit.',
+      'Le serveur valide la demande puis signe un jeton d’accès de durée limitée avec ses secrets.',
+      'Les clés privées doivent rester dans les variables d’environnement côté serveur.',
+    ],
+    noteTitle: 'Pour les développeurs',
+    note: 'Les routes présentes dans le dépôt servent l’application VisioConnect; elles ne constituent pas une API publique avec contrat de compatibilité garanti.',
+  },
+  'api-rest': {
+    group: 'Architecture applicative',
+    title: 'Routes serveur utilisées par l’application',
+    subtitle:
+      'Le dépôt contient des fonctions serveur ciblées pour les parcours internes du produit.',
+    steps: [
+      'client/api/livekit-token.js: émission des jetons nécessaires à l’accès LiveKit.',
+      'client/api/create-checkout-session.js et confirm-subscription.js: parcours de paiement Stripe.',
+      'client/api/downgrade-subscription.js: changement de formule.',
+      'client/api/send-meeting-invite.js: envoi d’invitations par e-mail.',
+    ],
+    noteTitle: 'Contrat d’utilisation',
+    note: 'Ces endpoints sont liés à l’application et peuvent évoluer avec elle. Aucun SDK tiers ni API publique versionnée n’est annoncé sur cette page.',
+  },
+  security: {
+    group: 'Sécurité',
+    title: 'Mesures de sécurité présentes',
+    subtitle: 'Protections observables dans les composants et le serveur du projet.',
+    steps: [
+      'Les entrées de certaines routes sont validées avant traitement.',
+      'Le serveur utilise Helmet, une politique CORS et une limitation de débit.',
+      'Pino est configuré pour masquer certaines valeurs sensibles dans les journaux.',
+      'Les flux audio et vidéo sont chiffrés en transit; le projet ne revendique pas de chiffrement E2E.',
+    ],
+    noteTitle: 'Certifications',
+    note: 'Aucune certification ISO 27001 ou SOC 2 n’est déclarée dans cette documentation.',
+  },
+  deploy: {
+    group: 'Architecture et déploiement',
+    title: 'Construction et services',
+    subtitle: 'Vue d’ensemble des briques utilisées dans le dépôt.',
+    steps: [
+      'Le client React est construit avec Vite; npm run build génère les assets et pré-rend les pages publiques.',
+      'Les routes courtes de paiement, jetons et invitations sont déployées sous forme de fonctions serveur.',
+      'Convex fournit des fonctions et données applicatives; LiveKit gère les salles temps réel.',
+      'Clerk, Stripe et Resend sont configurés via des variables d’environnement propres à l’environnement.',
+    ],
+    noteTitle: 'Déploiement',
+    note: 'La documentation actuelle couvre le déploiement utilisé par le projet; elle ne décrit pas de mode on-premise ou de procédure SSO.',
+  },
+};
+
+const VerifiedSectionContent = ({ id }) => {
+  const section = VERIFIED_DOCS[id];
+  if (!section) return null;
+
+  return (
+    <div>
+      <ContentHeader>
+        <ContentBadge>
+          <BookOpen size={11} />
+          {section.group}
+        </ContentBadge>
+        <ContentTitle>{section.title}</ContentTitle>
+        <ContentSubtitle>{section.subtitle}</ContentSubtitle>
+      </ContentHeader>
+      <StepsGrid>
+        {section.steps.map((step, index) => (
+          <StepCard key={step}>
+            <StepNum>{index + 1}</StepNum>
+            <StepBody>
+              <p>{step}</p>
+            </StepBody>
+          </StepCard>
+        ))}
+      </StepsGrid>
+      <InfoBox>
+        <ShieldCheck size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+        <span>
+          <strong>{section.noteTitle}: </strong>
+          {section.note}
+        </span>
+      </InfoBox>
+    </div>
+  );
+};
+
 const SECTIONS = [
   { id: 'getting-started', label: 'Premiers pas', icon: Rocket, group: 'Guide utilisateur' },
   { id: 'meetings', label: 'Réunions', icon: Video, group: 'Guide utilisateur' },
-  { id: 'account', label: 'Compte & Profil', icon: Users, group: 'Guide utilisateur' },
-  { id: 'api-auth', label: 'Authentification', icon: Key, group: 'API & Dev' },
-  { id: 'api-rest', label: 'REST API', icon: Terminal, group: 'API & Dev' },
-  { id: 'webhooks', label: 'Webhooks', icon: Zap, group: 'API & Dev' },
-  { id: 'sso', label: 'Configuration SSO', icon: Lock, group: 'Admin & Sécurité' },
-  { id: 'security', label: 'Sécurité', icon: ShieldCheck, group: 'Admin & Sécurité' },
-  { id: 'deploy', label: 'Déploiement', icon: Globe, group: 'Admin & Sécurité' },
+  { id: 'account', label: 'Compte et facturation', icon: Users, group: 'Guide utilisateur' },
+  { id: 'api-auth', label: 'Accès aux salles', icon: Key, group: 'Architecture applicative' },
+  { id: 'api-rest', label: 'Routes serveur', icon: Terminal, group: 'Architecture applicative' },
+  { id: 'security', label: 'Sécurité', icon: ShieldCheck, group: 'Sécurité' },
+  {
+    id: 'deploy',
+    label: 'Construction et services',
+    icon: Globe,
+    group: 'Architecture et déploiement',
+  },
 ];
 const QUICK_LINKS = [
   { icon: Rocket, label: 'Démarrage', desc: 'Votre 1ère réunion', id: 'getting-started' },
-  { icon: Code2, label: 'API', desc: 'Référence REST', id: 'api-rest' },
-  { icon: ShieldCheck, label: 'Sécurité', desc: 'Chiffrement & certs', id: 'security' },
-  { icon: Settings, label: 'Admin', desc: 'SSO & déploiement', id: 'sso' },
+  { icon: Code2, label: 'Routes serveur', desc: 'Fonctions internes', id: 'api-rest' },
+  { icon: ShieldCheck, label: 'Sécurité', desc: 'Mesures présentes', id: 'security' },
+  { icon: Settings, label: 'Architecture', desc: 'Services utilisés', id: 'deploy' },
 ];
 const PROOF_STATS = [
-  { value: '9', label: 'Sections de documentation' },
-  { value: 'REST', label: 'API complète & documentée' },
-  { value: 'E2E', label: 'Chiffrement natif' },
-  { value: 'RGPD', label: 'Conformité & certifications' },
+  { value: 'React + Vite', label: 'Interface web' },
+  { value: 'LiveKit', label: 'Réunions temps réel' },
+  { value: 'Clerk', label: 'Authentification' },
+  { value: 'Convex', label: 'Données applicatives' },
 ];
 const FEATURES = [
   {
     icon: Code2,
-    title: "SDK Prêt à l'emploi",
-    desc: 'Intégrez VisioConnect en quelques lignes. Bibliothèques JavaScript, Python et mobile disponibles.',
+    title: 'Interface React',
+    desc: 'Le client web est construit en React et compilé par Vite.',
   },
   {
     icon: Zap,
-    title: 'Webhooks Temps Réel',
-    desc: "Abonnez-vous aux événements de votre choix. Payloads JSON signés pour garantir l'authenticité.",
+    title: 'Salles LiveKit',
+    desc: 'Les réunions audio et vidéo utilisent LiveKit et WebRTC.',
   },
   {
     icon: ShieldCheck,
-    title: 'Sécurité par Défaut',
-    desc: 'Chiffrement TLS 1.3 et SRTP sur tous les flux. Clés API à rotation automatique.',
+    title: 'Authentification Clerk',
+    desc: 'Les parcours de compte et de session s’appuient sur Clerk.',
   },
   {
     icon: Globe,
-    title: 'Déploiement Flexible',
-    desc: 'SaaS, cloud privé ou on-premise. Votre infrastructure, vos règles.',
+    title: 'Données avec Convex',
+    desc: 'Convex fournit les fonctions et la couche de données applicative.',
   },
   {
     icon: Terminal,
-    title: 'API RESTful Complète',
-    desc: 'Gérez réunions, utilisateurs, enregistrements et analytics via une API unifiée.',
+    title: 'Paiements Stripe',
+    desc: 'Des routes serveur dédiées créent et confirment les parcours de paiement.',
   },
   {
     icon: BookOpen,
@@ -1680,10 +1813,10 @@ const DocsPage = () => {
               <Code2 size={14} />
               Plateforme développeur
             </Eyebrow>
-            <FeatureStripTitle>Tout ce qu'il faut pour intégrer VisioConnect</FeatureStripTitle>
+            <FeatureStripTitle>La stack réellement utilisée</FeatureStripTitle>
             <FeatureStripText>
-              API RESTful, webhooks, SDK et guides complets pour construire des expériences vidéo
-              sur mesure.
+              Les services qui composent l’application, avec les routes internes réellement
+              présentes dans le dépôt.
             </FeatureStripText>
           </FeatureStripHeader>
           <FeatureGrid>
@@ -1710,7 +1843,7 @@ const DocsPage = () => {
                   <>
                     <SEO
                       title="Documentation"
-                      description="Documentation technique VisioConnect : API, intégrations, guides d’installation et bonnes pratiques."
+                      description="Guide d’utilisation et aperçu de l’architecture actuelle de VisioConnect."
                       path="/docs"
                     />
                     <SidebarSection key={group}>
@@ -1731,7 +1864,7 @@ const DocsPage = () => {
               })}
             </Sidebar>
             <Content ref={contentRef} key={activeSection}>
-              <SectionContent id={activeSection} />
+              <VerifiedSectionContent id={activeSection} />
             </Content>
           </DocsWrapper>
         </div>
